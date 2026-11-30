@@ -38,6 +38,14 @@ h2{font-size:18px;margin:4px 0 8px;line-height:1.3}
 .hint{font-size:12px;color:var(--muted);margin-top:7px;text-align:center}
 footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
 .tools{margin-top:6px}
+.sec{margin:38px 0 6px;font-size:24px}.secsub{color:var(--muted);font-size:15px;margin-bottom:18px;max-width:760px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.scard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .2s}
+.scard:hover{box-shadow:0 8px 24px rgba(31,42,68,.10)}
+.db{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;background:var(--c);padding:2px 8px;border-radius:6px;letter-spacing:.03em}
+.scard h3{font-size:16px;margin:8px 0 4px}.scard p{font-size:13.5px;color:var(--muted);flex:1}
+.scard .go{margin-top:10px;font-size:13px;font-weight:600;color:var(--navy)}
+.allsql{display:inline-block;margin-top:16px;font-weight:600;color:var(--navy)}
 @media (max-width:520px){h1{font-size:27px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -116,7 +124,14 @@ footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
     <div class="hint">Открывается в новой вкладке, регистрация не нужна</div>
   </div>
 </article>
-</div></div></main>
+</div><h2 class="sec">SQL-проекты</h2><p class="secsub">Аналитические запросы и финансовая отчётность на SQL: бизнес-вопросы, схема данных, запросы и выводы в README.</p><div class="sgrid"><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-retail-budmarket-postgresql" target="_blank" rel="noopener">
+<span class="db">PostgreSQL</span><h3>БудМаркет — аналитика сети DIY</h3><p>Like-for-like, план-факт, ABC-анализ, сезонность, оборачиваемость запасов.</p><span class="go">Открыть на GitHub ↗</span></a><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-betting-betnova-postgresql" target="_blank" rel="noopener">
+<span class="db">PostgreSQL</span><h3>BetNova — удержание, LTV, сегментация</h3><p>Когорты, LTV против CAC, RFM, отток, бонус-абьюз.</p><span class="go">Открыть на GitHub ↗</span></a><a class="scard" style="--c:#A91D22" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-logistics-translink-mssql" target="_blank" rel="noopener">
+<span class="db">MS SQL Server</span><h3>ТрансЛинк — операционная аналитика перевозок</h3><p>Доставка в срок, прибыльность маршрутов, серии опозданий, загрузка парка.</p><span class="go">Открыть на GitHub ↗</span></a><a class="scard" style="--c:#00758F" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-ecommerce-pokupai-mysql" target="_blank" rel="noopener">
+<span class="db">MySQL</span><h3>«Покупай» — e-commerce</h3><p>Воронка сайта, повторные покупки, анализ корзины, скидки, возвраты.</p><span class="go">Открыть на GitHub ↗</span></a><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-finance-statements-postgresql" target="_blank" rel="noopener">
+<span class="db">PostgreSQL</span><h3>Три формы отчётности из проводок</h3><p>P&L, баланс и Cash Flow (прямой и косвенный методы), бюджет против факта, коэффициенты.</p><span class="go">Открыть на GitHub ↗</span></a><a class="scard" style="--c:#00758F" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-finance-agroniva-mysql" target="_blank" rel="noopener">
+<span class="db">MySQL</span><h3>АгроНива — финансы агрохолдинга</h3><p>P&L по сезонам и культурам, оборотный капитал, юнит-экономика, валютные сценарии.</p><span class="go">Открыть на GitHub ↗</span></a></div>
+<a class="allsql" href="https://github.com/revunov-data/sql-portfolio" target="_blank" rel="noopener">Все SQL-проекты на GitHub ↗</a></div></main>
 <footer><div class="wrap">Данные вымышленные и сгенерированы для портфолио; названия компаний условные.<div class="tools">© 2026 Михаил Ревунов</div></div></footer>
 </body>
 </html>

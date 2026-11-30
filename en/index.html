@@ -38,6 +38,14 @@ h2{font-size:18px;margin:4px 0 8px;line-height:1.3}
 .hint{font-size:12px;color:var(--muted);margin-top:7px;text-align:center}
 footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
 .tools{margin-top:6px}
+.sec{margin:38px 0 6px;font-size:24px}.secsub{color:var(--muted);font-size:15px;margin-bottom:18px;max-width:760px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.scard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .2s}
+.scard:hover{box-shadow:0 8px 24px rgba(31,42,68,.10)}
+.db{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;background:var(--c);padding:2px 8px;border-radius:6px;letter-spacing:.03em}
+.scard h3{font-size:16px;margin:8px 0 4px}.scard p{font-size:13.5px;color:var(--muted);flex:1}
+.scard .go{margin-top:10px;font-size:13px;font-weight:600;color:var(--navy)}
+.allsql{display:inline-block;margin-top:16px;font-weight:600;color:var(--navy)}
 @media (max-width:520px){h1{font-size:27px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -116,7 +124,14 @@ footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
     <div class="hint">Opens in a new tab, no sign-in required</div>
   </div>
 </article>
-</div></div></main>
+</div><h2 class="sec">SQL projects</h2><p class="secsub">Analytical queries and financial statements in SQL: business questions, data schema, queries and findings in each README.</p><div class="sgrid"><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-retail-budmarket-postgresql" target="_blank" rel="noopener">
+<span class="db">PostgreSQL</span><h3>BudMarket — DIY retail analytics</h3><p>Like-for-like, plan vs actual, ABC analysis, seasonality, inventory turnover.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-betting-betnova-postgresql" target="_blank" rel="noopener">
+<span class="db">PostgreSQL</span><h3>BetNova — retention, LTV, segmentation</h3><p>Cohorts, LTV vs CAC, RFM, churn, bonus abuse.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#A91D22" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-logistics-translink-mssql" target="_blank" rel="noopener">
+<span class="db">MS SQL Server</span><h3>TransLink — transport operations</h3><p>On-time delivery, route profitability, delay streaks, fleet utilization.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#00758F" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-ecommerce-pokupai-mysql" target="_blank" rel="noopener">
+<span class="db">MySQL</span><h3>Pokupai — e-commerce analytics</h3><p>Site funnel, repeat purchases, market basket, discounts, returns.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-finance-statements-postgresql" target="_blank" rel="noopener">
+<span class="db">PostgreSQL</span><h3>3 financial statements from journal entries</h3><p>P&L, balance sheet and cash flow (direct and indirect), budget vs actual, ratios.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#00758F" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-finance-agroniva-mysql" target="_blank" rel="noopener">
+<span class="db">MySQL</span><h3>AgroNiva — agri-holding financials</h3><p>P&L by season and crop, working capital, unit economics, FX scenarios.</p><span class="go">Open on GitHub ↗</span></a></div>
+<a class="allsql" href="https://github.com/revunov-data/sql-portfolio" target="_blank" rel="noopener">All SQL projects on GitHub ↗</a></div></main>
 <footer><div class="wrap">All data is fictional and generated for this portfolio; company names are made up.<div class="tools">© 2026 Mykhailo Revunov</div></div></footer>
 </body>
 </html>
