@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mykhailo Revunov — Power BI portfolio</title>
+<meta name="description" content="6 interactive Power BI dashboards built for business owners across different industries. Every report opens in the browser — switch years, pages and filters.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23273352'/><rect x='8' y='16' width='4' height='9' fill='%23fff'/><rect x='14' y='11' width='4' height='14' fill='%23fff'/><rect x='20' y='7' width='4' height='18' fill='%23fff'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1F2A44;--muted:#5B6478;--line:#E3E6EE;--bg:#F6F7FB;--card:#fff;--navy:#273352}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);color:#fff;padding:36px 0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.langs a{display:inline-block;padding:5px 11px;margin-left:4px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;text-decoration:none;color:#fff;opacity:.8}
+.langs a.on{background:#fff;color:var(--navy);opacity:1;font-weight:600}
+h1{font-size:34px;font-weight:700;letter-spacing:-.01em;margin-top:22px}
+.role{font-size:17px;opacity:.85;margin-top:2px}
+.lead{max-width:760px;margin-top:16px;font-size:16px;opacity:.92}
+.contacts{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;opacity:.9}
+.contacts a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+main{padding:34px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 30px rgba(31,42,68,.12);transform:translateY(-2px)}
+.thumb{display:block;aspect-ratio:649/352;background:#e9ecf3;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.ind{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+h2{font-size:18px;margin:4px 0 8px;line-height:1.3}
+.desc{font-size:14px;color:var(--muted);flex:1}
+.chips{margin:14px 0 16px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#F0F2F7;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.btn:hover{filter:brightness(1.08)}
+.hint{font-size:12px;color:var(--muted);margin-top:7px;text-align:center}
+footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
+.tools{margin-top:6px}
+@media (max-width:520px){h1{font-size:27px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div style="font-weight:600;opacity:.85">Power BI Portfolio</div><nav class="langs"><a href="../ua/" class="" hreflang="uk">UA</a><a href="../ru/" class="" hreflang="ru">RU</a><a href="../en/" class="on" hreflang="en">EN</a></nav></div>
+  <h1>Mykhailo Revunov</h1>
+  <div class="role">Junior Data Analyst | BI Analyst</div>
+  <p class="lead">6 interactive Power BI dashboards built for business owners across different industries. Every report opens in the browser — switch years, pages and filters.</p>
+  <div class="contacts"><a href="mailto:mishasave@gmail.com">mishasave@gmail.com</a><span>Spain, remote</span><span>SQL · Power BI · DAX · Power Query · Excel</span></div>
+</div></header>
+<main><div class="wrap"><div class="grid">
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiYzdkMTBjYTUtNzI5Mi00ZTlmLWI5ZWQtZTc0MGE5NWMxNTQ2IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/betnova-en.jpg" alt="BetNova — owner dashboard" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#14A86F">Sports betting</div>
+    <h2>BetNova — owner dashboard</h2>
+    <p class="desc">Turnover, GGR, hold, NGR, players and FTD. 5 pages with navigation: overview, sport, players, finance, risks.</p>
+    <div class="chips"><span class="chip">Page navigation</span><span class="chip">Synced slicers</span><span class="chip">YoY analysis</span></div>
+    <a class="btn" style="background:#14A86F" href="https://app.powerbi.com/view?r=eyJrIjoiYzdkMTBjYTUtNzI5Mi00ZTlmLWI5ZWQtZTc0MGE5NWMxNTQ2IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
+    <div class="hint">Opens in a new tab, no sign-in required</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiMjk3NTk5MTItNzNjNi00ZDhkLWI5NWYtNTkxMDNhZGJkOTAyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/bankgorizont-en.jpg" alt="Bank «Horizon» — key metrics" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#2C4A6E">Banking</div>
+    <h2>Bank «Horizon» — key metrics</h2>
+    <p class="desc">Loan portfolio actual vs plan, NPL, net profit waterfall, NIM, CIR, capital adequacy, branches.</p>
+    <div class="chips"><span class="chip">Waterfall</span><span class="chip">Conditional formatting</span><span class="chip">KPI vs target</span></div>
+    <a class="btn" style="background:#2C4A6E" href="https://app.powerbi.com/view?r=eyJrIjoiMjk3NTk5MTItNzNjNi00ZDhkLWI5NWYtNTkxMDNhZGJkOTAyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
+    <div class="hint">Opens in a new tab, no sign-in required</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiM2RjMThmZjYtYTU5ZC00NGU1LThhOTAtYWZiOWM0ZTlmZmY1IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/budmarket-en.jpg" alt="BudMarket — chain commercial review" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#E8590C">DIY retail (hypermarket chain)</div>
+    <h2>BudMarket — chain commercial review</h2>
+    <p class="desc">Revenue vs last year, like-for-like, categories, store growth heatmap, sales-area efficiency.</p>
+    <div class="chips"><span class="chip">Like-for-like</span><span class="chip">Heatmap</span><span class="chip">Scatter / bubble</span></div>
+    <a class="btn" style="background:#E8590C" href="https://app.powerbi.com/view?r=eyJrIjoiM2RjMThmZjYtYTU5ZC00NGU1LThhOTAtYWZiOWM0ZTlmZmY1IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
+    <div class="hint">Opens in a new tab, no sign-in required</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiMmRjZmIwOTgtODU3Yy00YzAwLWFlYTctNGM4NWU4MTIzYjViIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/agroniva-en.jpg" alt="AgroNiva — season results" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#2E7D32">Agriculture</div>
+    <h2>AgroNiva — season results</h2>
+    <p class="desc">Yield actual vs plan, cost per hectare by item, export prices by season, variance by cluster.</p>
+    <div class="chips"><span class="chip">Marketing year (Jul–Jun)</span><span class="chip">Treemap</span><span class="chip">Season comparison</span></div>
+    <a class="btn" style="background:#2E7D32" href="https://app.powerbi.com/view?r=eyJrIjoiMmRjZmIwOTgtODU3Yy00YzAwLWFlYTctNGM4NWU4MTIzYjViIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
+    <div class="hint">Opens in a new tab, no sign-in required</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiYWY5YzAwY2EtYWNkMC00MTliLWJiZWYtNmZlNTE4M2VmM2ZmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/translink-en.jpg" alt="TransLink — transport control center" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#C98A12">Logistics</div>
+    <h2>TransLink — transport control center</h2>
+    <p class="desc">OTD, route map, trip margin, cost per km, fleet utilization, top clients and owner alerts.</p>
+    <div class="chips"><span class="chip">Route map</span><span class="chip">Gauge</span><span class="chip">Dynamic alerts</span></div>
+    <a class="btn" style="background:#C98A12" href="https://app.powerbi.com/view?r=eyJrIjoiYWY5YzAwY2EtYWNkMC00MTliLWJiZWYtNmZlNTE4M2VmM2ZmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
+    <div class="hint">Opens in a new tab, no sign-in required</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiZTYzODlmNTItNTAwOC00YWNmLWExMmYtMmMzYWM4YzNmN2QwIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/smilelab-en.jpg" alt="Smile Lab — dental clinic chain" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#2A9D8F">Dental clinics</div>
+    <h2>Smile Lab — dental clinic chain</h2>
+    <p class="desc">New patient funnel, revenue by specialty, patient sources, top doctors, chair utilization.</p>
+    <div class="chips"><span class="chip">Funnel</span><span class="chip">Day × hour heatmap</span><span class="chip">RANKX</span></div>
+    <a class="btn" style="background:#2A9D8F" href="https://app.powerbi.com/view?r=eyJrIjoiZTYzODlmNTItNTAwOC00YWNmLWExMmYtMmMzYWM4YzNmN2QwIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
+    <div class="hint">Opens in a new tab, no sign-in required</div>
+  </div>
+</article>
+</div></div></main>
+<footer><div class="wrap">All data is fictional and generated for this portfolio; company names are made up.<div class="tools">© 2026 Mykhailo Revunov</div></div></footer>
+</body>
+</html>

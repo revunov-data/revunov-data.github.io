@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Михаил Ревунов — портфолио Power BI</title>
+<meta name="description" content="6 интерактивных дашбордов Power BI для собственников бизнеса в разных отраслях. Каждый отчёт открывается в браузере — можно переключать годы, страницы и фильтры.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23273352'/><rect x='8' y='16' width='4' height='9' fill='%23fff'/><rect x='14' y='11' width='4' height='14' fill='%23fff'/><rect x='20' y='7' width='4' height='18' fill='%23fff'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1F2A44;--muted:#5B6478;--line:#E3E6EE;--bg:#F6F7FB;--card:#fff;--navy:#273352}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);color:#fff;padding:36px 0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.langs a{display:inline-block;padding:5px 11px;margin-left:4px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;text-decoration:none;color:#fff;opacity:.8}
+.langs a.on{background:#fff;color:var(--navy);opacity:1;font-weight:600}
+h1{font-size:34px;font-weight:700;letter-spacing:-.01em;margin-top:22px}
+.role{font-size:17px;opacity:.85;margin-top:2px}
+.lead{max-width:760px;margin-top:16px;font-size:16px;opacity:.92}
+.contacts{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;opacity:.9}
+.contacts a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+main{padding:34px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 30px rgba(31,42,68,.12);transform:translateY(-2px)}
+.thumb{display:block;aspect-ratio:649/352;background:#e9ecf3;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.ind{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+h2{font-size:18px;margin:4px 0 8px;line-height:1.3}
+.desc{font-size:14px;color:var(--muted);flex:1}
+.chips{margin:14px 0 16px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#F0F2F7;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.btn:hover{filter:brightness(1.08)}
+.hint{font-size:12px;color:var(--muted);margin-top:7px;text-align:center}
+footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
+.tools{margin-top:6px}
+@media (max-width:520px){h1{font-size:27px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div style="font-weight:600;opacity:.85">Power BI Portfolio</div><nav class="langs"><a href="../ua/" class="" hreflang="uk">UA</a><a href="../ru/" class="on" hreflang="ru">RU</a><a href="../en/" class="" hreflang="en">EN</a></nav></div>
+  <h1>Михаил Ревунов</h1>
+  <div class="role">Junior Data Analyst | BI Analyst</div>
+  <p class="lead">6 интерактивных дашбордов Power BI для собственников бизнеса в разных отраслях. Каждый отчёт открывается в браузере — можно переключать годы, страницы и фильтры.</p>
+  <div class="contacts"><a href="mailto:mishasave@gmail.com">mishasave@gmail.com</a><span>Испания, удалённо</span><span>SQL · Power BI · DAX · Power Query · Excel</span></div>
+</div></header>
+<main><div class="wrap"><div class="grid">
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiMDdmY2NjNjItNzQ2NS00ODgwLThjZGMtMTgyMDQwZTVmMDdlIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/betnova-ru.jpg" alt="BetNova — панель собственника" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#14A86F">Букмекерская компания</div>
+    <h2>BetNova — панель собственника</h2>
+    <p class="desc">Оборот, GGR, маржа, NGR, игроки и FTD. 5 страниц с навигацией: обзор, спорт, игроки, финансы, риски.</p>
+    <div class="chips"><span class="chip">Навигация между страницами</span><span class="chip">Синхронные срезы</span><span class="chip">YoY-анализ</span></div>
+    <a class="btn" style="background:#14A86F" href="https://app.powerbi.com/view?r=eyJrIjoiMDdmY2NjNjItNzQ2NS00ODgwLThjZGMtMTgyMDQwZTVmMDdlIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Открыть интерактивный отчёт ↗</a>
+    <div class="hint">Открывается в новой вкладке, регистрация не нужна</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiMDg1ODllNWItMjZkMC00NWI2LTg4MTYtODA2NTI1MmM2NzUxIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/bankgorizont-ru.jpg" alt="Банк «Горизонт» — ключевые показатели" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#2C4A6E">Банк</div>
+    <h2>Банк «Горизонт» — ключевые показатели</h2>
+    <p class="desc">Кредитный портфель факт/план, NPL, водопад чистой прибыли, NIM, CIR, достаточность капитала, отделения.</p>
+    <div class="chips"><span class="chip">Waterfall</span><span class="chip">Условное форматирование</span><span class="chip">KPI vs цель</span></div>
+    <a class="btn" style="background:#2C4A6E" href="https://app.powerbi.com/view?r=eyJrIjoiMDg1ODllNWItMjZkMC00NWI2LTg4MTYtODA2NTI1MmM2NzUxIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Открыть интерактивный отчёт ↗</a>
+    <div class="hint">Открывается в новой вкладке, регистрация не нужна</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiODIwZWNmODEtNjZiOS00YmU1LTliOTAtMTY4ZjczODZkMDkxIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/budmarket-ru.jpg" alt="БудМаркет — коммерческий обзор сети" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#E8590C">Ритейл DIY (сеть гипермаркетов)</div>
+    <h2>БудМаркет — коммерческий обзор сети</h2>
+    <p class="desc">Выручка против прошлого года, like-for-like, категории, тепловая карта роста магазинов, эффективность площади.</p>
+    <div class="chips"><span class="chip">Like-for-like</span><span class="chip">Heatmap</span><span class="chip">Scatter / bubble</span></div>
+    <a class="btn" style="background:#E8590C" href="https://app.powerbi.com/view?r=eyJrIjoiODIwZWNmODEtNjZiOS00YmU1LTliOTAtMTY4ZjczODZkMDkxIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Открыть интерактивный отчёт ↗</a>
+    <div class="hint">Открывается в новой вкладке, регистрация не нужна</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiMWUwMzFkZGEtYjBkZi00YjI4LWI2MGUtM2ViNzAzYTNhNWFiIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/agroniva-ru.jpg" alt="АгроНива — итоги сезона" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#2E7D32">Агрохолдинг</div>
+    <h2>АгроНива — итоги сезона</h2>
+    <p class="desc">Урожайность факт/план, себестоимость 1 га по статьям, экспортные цены сезона, отклонения по кластерам.</p>
+    <div class="chips"><span class="chip">Сезонный год (июль–июнь)</span><span class="chip">Treemap</span><span class="chip">Сравнение сезонов</span></div>
+    <a class="btn" style="background:#2E7D32" href="https://app.powerbi.com/view?r=eyJrIjoiMWUwMzFkZGEtYjBkZi00YjI4LWI2MGUtM2ViNzAzYTNhNWFiIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Открыть интерактивный отчёт ↗</a>
+    <div class="hint">Открывается в новой вкладке, регистрация не нужна</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiYWVhNTA3YWMtMDg5MC00ZGUzLWIyNTUtMWY2NjNkZGZlMTRmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/translink-ru.jpg" alt="ТрансЛинк — центр управления перевозками" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#C98A12">Логистика</div>
+    <h2>ТрансЛинк — центр управления перевозками</h2>
+    <p class="desc">OTD, карта маршрутов, маржа рейсов, себестоимость 1 км, загрузка парка, топ-клиенты и сигналы для собственника.</p>
+    <div class="chips"><span class="chip">Карта маршрутов</span><span class="chip">Gauge</span><span class="chip">Динамические сигналы</span></div>
+    <a class="btn" style="background:#C98A12" href="https://app.powerbi.com/view?r=eyJrIjoiYWVhNTA3YWMtMDg5MC00ZGUzLWIyNTUtMWY2NjNkZGZlMTRmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Открыть интерактивный отчёт ↗</a>
+    <div class="hint">Открывается в новой вкладке, регистрация не нужна</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiODc3YjIxYTctMDU0My00MDRhLWFjOWUtNjJjZWYxNjIzZjEzIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/smilelab-ru.jpg" alt="Smile Lab — сеть стоматологических клиник" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#2A9D8F">Сеть стоматологий</div>
+    <h2>Smile Lab — сеть стоматологических клиник</h2>
+    <p class="desc">Воронка нового пациента, выручка по направлениям, источники пациентов, топ врачей, загрузка кресел.</p>
+    <div class="chips"><span class="chip">Funnel</span><span class="chip">Heatmap дней и часов</span><span class="chip">RANKX</span></div>
+    <a class="btn" style="background:#2A9D8F" href="https://app.powerbi.com/view?r=eyJrIjoiODc3YjIxYTctMDU0My00MDRhLWFjOWUtNjJjZWYxNjIzZjEzIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Открыть интерактивный отчёт ↗</a>
+    <div class="hint">Открывается в новой вкладке, регистрация не нужна</div>
+  </div>
+</article>
+</div></div></main>
+<footer><div class="wrap">Данные вымышленные и сгенерированы для портфолио; названия компаний условные.<div class="tools">© 2026 Михаил Ревунов</div></div></footer>
+</body>
+</html>
