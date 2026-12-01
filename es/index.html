@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mykhailo Revunov — portafolio de Power BI</title>
+<meta name="description" content="6 dashboards interactivos de Power BI creados para propietarios de negocios de distintos sectores. Cada informe se abre en el navegador: cambia de año, de página y de filtros.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23273352'/><rect x='8' y='16' width='4' height='9' fill='%23fff'/><rect x='14' y='11' width='4' height='14' fill='%23fff'/><rect x='20' y='7' width='4' height='18' fill='%23fff'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1F2A44;--muted:#5B6478;--line:#E3E6EE;--bg:#F6F7FB;--card:#fff;--navy:#273352}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);color:#fff;padding:36px 0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.langs a{display:inline-block;padding:5px 11px;margin-left:4px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;text-decoration:none;color:#fff;opacity:.8}
+.langs a.on{background:#fff;color:var(--navy);opacity:1;font-weight:600}
+h1{font-size:34px;font-weight:700;letter-spacing:-.01em;margin-top:22px}
+.role{font-size:17px;opacity:.85;margin-top:2px}
+.lead{max-width:760px;margin-top:16px;font-size:16px;opacity:.92}
+.contacts{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;opacity:.9}
+.contacts a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+main{padding:34px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 30px rgba(31,42,68,.12);transform:translateY(-2px)}
+.thumb{display:block;aspect-ratio:649/352;background:#e9ecf3;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.ind{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+h2{font-size:18px;margin:4px 0 8px;line-height:1.3}
+.desc{font-size:14px;color:var(--muted);flex:1}
+.chips{margin:14px 0 16px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#F0F2F7;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.btn:hover{filter:brightness(1.08)}
+.hint{font-size:12px;color:var(--muted);margin-top:7px;text-align:center}
+footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
+.tools{margin-top:6px}
+.sec{margin:38px 0 6px;font-size:24px}.secsub{color:var(--muted);font-size:15px;margin-bottom:18px;max-width:760px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.scard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .2s}
+.scard:hover{box-shadow:0 8px 24px rgba(31,42,68,.10)}
+.db{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;background:var(--c);padding:2px 8px;border-radius:6px;letter-spacing:.03em}
+.scard h3{font-size:16px;margin:8px 0 4px}.scard p{font-size:13.5px;color:var(--muted);flex:1}
+.scard .go{margin-top:10px;font-size:13px;font-weight:600;color:var(--navy)}
+.scard .go a{text-decoration:none;border-bottom:1px solid rgba(39,51,82,.3)}
+.allsql{display:inline-block;margin-top:16px;font-weight:600;color:var(--navy)}
+@media (max-width:520px){h1{font-size:27px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div style="font-weight:600;opacity:.85">Power BI Portfolio</div><nav class="langs"><a href="../ua/" class="" hreflang="uk">UA</a><a href="../ru/" class="" hreflang="ru">RU</a><a href="../en/" class="" hreflang="en">EN</a><a href="../es/" class="on" hreflang="es">ES</a></nav></div>
+  <h1>Mykhailo Revunov</h1>
+  <div class="role">Analista de datos | Analista BI</div>
+  <p class="lead">6 dashboards interactivos de Power BI creados para propietarios de negocios de distintos sectores. Cada informe se abre en el navegador: cambia de año, de página y de filtros.</p>
+  <div class="contacts"><a href="mailto:mishasave@gmail.com">mishasave@gmail.com</a><span>España, remoto</span><span>SQL · Power BI · DAX · Power Query · Excel</span></div>
+</div></header>
+<main><div class="wrap"><div class="grid">
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiYTRlMjEzZGUtMDYyZi00MWI1LTk3MDQtZjFlM2MzOWRhNTVhIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/betnova-en.jpg" alt="BetNova — panel del propietario" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#14A86F">Apuestas deportivas</div>
+    <h2>BetNova — panel del propietario</h2>
+    <p class="desc">Volumen de apuestas, GGR, hold, NGR, jugadores y FTD. 5 páginas con navegación: resumen, deporte, jugadores, finanzas y riesgos.</p>
+    <div class="chips"><span class="chip">Navegación entre páginas</span><span class="chip">Segmentadores sincronizados</span><span class="chip">Análisis interanual</span></div>
+    <a class="btn" style="background:#14A86F" href="https://app.powerbi.com/view?r=eyJrIjoiYTRlMjEzZGUtMDYyZi00MWI1LTk3MDQtZjFlM2MzOWRhNTVhIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Abrir informe interactivo ↗</a>
+    <div class="hint">Se abre en una pestaña nueva, sin registro</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiODZkZDE5ZmItZTE0Ni00ZGY4LWJlNWMtNmEyZGQ0MzYyZjRhIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/bankgorizont-en.jpg" alt="Banco «Horizonte» — indicadores clave" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#2C4A6E">Banca</div>
+    <h2>Banco «Horizonte» — indicadores clave</h2>
+    <p class="desc">Cartera de préstamos real vs plan, morosidad, cascada del beneficio neto, NIM, CIR, solvencia y sucursales.</p>
+    <div class="chips"><span class="chip">Cascada</span><span class="chip">Formato condicional</span><span class="chip">KPI frente a objetivo</span></div>
+    <a class="btn" style="background:#2C4A6E" href="https://app.powerbi.com/view?r=eyJrIjoiODZkZDE5ZmItZTE0Ni00ZGY4LWJlNWMtNmEyZGQ0MzYyZjRhIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Abrir informe interactivo ↗</a>
+    <div class="hint">Se abre en una pestaña nueva, sin registro</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiODg3MDBhMGEtYWZhNC00ZDlmLTkxNTktZmY4MmJmZGU1ZWQ3IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/budmarket-en.jpg" alt="BudMarket — revisión comercial de la cadena" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#E8590C">Retail de bricolaje (cadena de hipermercados)</div>
+    <h2>BudMarket — revisión comercial de la cadena</h2>
+    <p class="desc">Ingresos frente al año anterior, like-for-like, categorías, mapa de calor del crecimiento por tienda y eficiencia de la superficie.</p>
+    <div class="chips"><span class="chip">Like-for-like</span><span class="chip">Mapa de calor</span><span class="chip">Dispersión / burbujas</span></div>
+    <a class="btn" style="background:#E8590C" href="https://app.powerbi.com/view?r=eyJrIjoiODg3MDBhMGEtYWZhNC00ZDlmLTkxNTktZmY4MmJmZGU1ZWQ3IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Abrir informe interactivo ↗</a>
+    <div class="hint">Se abre en una pestaña nueva, sin registro</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiNjFjMzNjMzktYTM0ZS00NDVlLWFhYjQtNGM1OWQyNzA2MDIyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/agroniva-en.jpg" alt="AgroNiva — resultados de la campaña" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#2E7D32">Agronegocio</div>
+    <h2>AgroNiva — resultados de la campaña</h2>
+    <p class="desc">Rendimiento real vs plan, coste por hectárea por partida, precios de exportación por campaña y desviación por clúster.</p>
+    <div class="chips"><span class="chip">Campaña comercial (jul–jun)</span><span class="chip">Treemap</span><span class="chip">Comparación de campañas</span></div>
+    <a class="btn" style="background:#2E7D32" href="https://app.powerbi.com/view?r=eyJrIjoiNjFjMzNjMzktYTM0ZS00NDVlLWFhYjQtNGM1OWQyNzA2MDIyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Abrir informe interactivo ↗</a>
+    <div class="hint">Se abre en una pestaña nueva, sin registro</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiM2FjNWYyMTgtOTIyNC00ODZkLWFjZDktZWRhNDcwZGVlNGQyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/translink-en.jpg" alt="TransLink — centro de control del transporte" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#C98A12">Logística</div>
+    <h2>TransLink — centro de control del transporte</h2>
+    <p class="desc">OTD, mapa de rutas, margen de los viajes, coste por km, utilización de la flota, principales clientes y alertas para el propietario.</p>
+    <div class="chips"><span class="chip">Mapa de rutas</span><span class="chip">Indicador (gauge)</span><span class="chip">Alertas dinámicas</span></div>
+    <a class="btn" style="background:#C98A12" href="https://app.powerbi.com/view?r=eyJrIjoiM2FjNWYyMTgtOTIyNC00ODZkLWFjZDktZWRhNDcwZGVlNGQyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Abrir informe interactivo ↗</a>
+    <div class="hint">Se abre en una pestaña nueva, sin registro</div>
+  </div>
+</article>
+<article class="card">
+  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiN2RhYzIyMTEtYTE2ZC00OWNmLTkxM2EtOWI4YzY4ZTNlN2ZmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/smilelab-en.jpg" alt="Smile Lab — cadena de clínicas dentales" loading="lazy"></a>
+  <div class="body">
+    <div class="ind" style="color:#2A9D8F">Clínicas dentales</div>
+    <h2>Smile Lab — cadena de clínicas dentales</h2>
+    <p class="desc">Embudo del paciente nuevo, ingresos por especialidad, fuentes de pacientes, mejores médicos y ocupación de sillones.</p>
+    <div class="chips"><span class="chip">Embudo</span><span class="chip">Mapa de calor día × hora</span><span class="chip">RANKX</span></div>
+    <a class="btn" style="background:#2A9D8F" href="https://app.powerbi.com/view?r=eyJrIjoiN2RhYzIyMTEtYTE2ZC00OWNmLTkxM2EtOWI4YzY4ZTNlN2ZmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Abrir informe interactivo ↗</a>
+    <div class="hint">Se abre en una pestaña nueva, sin registro</div>
+  </div>
+</article>
+</div><h2 class="sec">Proyectos SQL</h2><p class="secsub">Consultas analíticas y estados financieros en SQL: preguntas de negocio, esquema de datos, consultas y conclusiones en cada README.</p><div class="sgrid"><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/blob/main/sql-retail-budmarket-postgresql/README.es.md" target="_blank" rel="noopener">
+<span class="db">PostgreSQL</span><h3>BudMarket — analítica de una cadena de bricolaje</h3><p>Like-for-like, presupuesto vs real, análisis ABC, estacionalidad, rotación de existencias.</p><span class="go">Abrir en GitHub ↗</span></a><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/blob/main/sql-betting-betnova-postgresql/README.es.md" target="_blank" rel="noopener">
+<span class="db">PostgreSQL</span><h3>BetNova — retención, LTV, segmentación</h3><p>Cohortes, LTV frente a CAC, RFM, abandono, abuso de bonos.</p><span class="go">Abrir en GitHub ↗</span></a><a class="scard" style="--c:#A91D22" href="https://github.com/revunov-data/sql-portfolio/blob/main/sql-logistics-translink-mssql/README.es.md" target="_blank" rel="noopener">
+<span class="db">MS SQL Server</span><h3>TransLink — analítica operativa de transporte</h3><p>Entrega a tiempo, rentabilidad de rutas, series de retrasos, utilización de la flota.</p><span class="go">Abrir en GitHub ↗</span></a><a class="scard" style="--c:#00758F" href="https://github.com/revunov-data/sql-portfolio/blob/main/sql-ecommerce-pokupai-mysql/README.es.md" target="_blank" rel="noopener">
+<span class="db">MySQL</span><h3>«Pokupai» — e-commerce</h3><p>Embudo del sitio web, compras repetidas, análisis de cesta, descuentos, devoluciones.</p><span class="go">Abrir en GitHub ↗</span></a><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/blob/main/sql-finance-statements-postgresql/README.es.md" target="_blank" rel="noopener">
+<span class="db">PostgreSQL</span><h3>Tres estados financieros a partir de asientos</h3><p>Cuenta de resultados, balance y flujo de efectivo (directo e indirecto), presupuesto vs real, ratios.</p><span class="go">Abrir en GitHub ↗</span></a><a class="scard" style="--c:#00758F" href="https://github.com/revunov-data/sql-portfolio/blob/main/sql-finance-agroniva-mysql/README.es.md" target="_blank" rel="noopener">
+<span class="db">MySQL</span><h3>AgroNiva — finanzas de un grupo agrícola</h3><p>Cuenta de resultados por campaña y cultivo, capital circulante, economía unitaria, escenarios de tipo de cambio.</p><span class="go">Abrir en GitHub ↗</span></a></div>
+<a class="allsql" href="https://github.com/revunov-data/sql-portfolio/blob/main/README.es.md" target="_blank" rel="noopener">Todos los proyectos SQL en GitHub ↗</a><h2 class="sec">Excel y Google Sheets</h2><p class="secsub">Modelización financiera y analítica de marketing con fórmulas vivas: sin macros ni valores pegados.</p><div class="sgrid">
+<div class="scard" style="--c:#217346"><span class="db">Excel</span><h3>Koshyk — modelo financiero de una cadena de supermercados de descuento</h3><p>Cuenta de resultados, balance y flujo de efectivo integrados: real 2024–2025, previsión 2026–2030, 3 escenarios. Ingresos a partir de tráfico y ticket, front y back margin, capital circulante negativo, línea de crédito y comprobaciones del balance.</p>
+<span class="go"><a href="https://view.officeapps.live.com/op/view.aspx?src=https://revunov-data.github.io/files/Koshyk_Financial_Model_ES.xlsx" target="_blank" rel="noopener">Abrir en el navegador ↗</a> &nbsp;·&nbsp; <a href="../files/Koshyk_Financial_Model_ES.xlsx" download>Descargar .xlsx ↓</a></span></div>
+<div class="scard" style="--c:#0F9D58"><span class="db">Google Sheets</span><h3>LuckyOrbit Casino — analítica de marketing</h3><p>≈30 indicadores de nivel middle: CAC, DAU/MAU, ARPU/ARPPU, GGR/NGR, retención D1–D30 y cohortes M0–M12, LTV, LTV/CAC, ROMI y amortización por canal. Filtros por canal y mes.</p>
+<span class="go"><a href="https://docs.google.com/spreadsheets/d/1Jft9GAc_Oczv96yj23qHhz7YUSceyMH0kN8L9JXGIkk/edit?usp=sharing" target="_blank" rel="noopener">Abrir Google Sheet ↗</a></span></div>
+</div></div></main>
+<footer><div class="wrap">Todos los datos son ficticios y se generaron para este portafolio; los nombres de las empresas son inventados.<div class="tools">© 2026 Mykhailo Revunov</div></div></footer>
+</body>
+</html>
