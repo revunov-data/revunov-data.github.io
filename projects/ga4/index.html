@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GA4 e-commerce analysis — Mykhailo Revunov</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23273352'/><rect x='8' y='16' width='4' height='9' fill='%23fff'/><rect x='14' y='11' width='4' height='14' fill='%23fff'/><rect x='20' y='7' width='4' height='18' fill='%23fff'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1F2A44;--muted:#5B6478;--faint:#8a92a6;--line:#E3E6EE;--bg:#F6F7FB;--card:#fff;--navy:#273352;--teal:#2a9d8f;--sand:#e9c46a;--coral:#e76f51}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);color:#fff;padding:22px 0 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.top .back{text-decoration:none;opacity:.85}
+.langs a{display:inline-block;padding:4px 10px;margin-left:4px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;text-decoration:none;color:#fff;opacity:.8}
+.langs a.on{background:#fff;color:var(--navy);opacity:1;font-weight:600}
+h1{font-size:28px;margin-top:16px;letter-spacing:-.01em}
+.sub{opacity:.85;margin-top:6px;max-width:860px;font-size:15px}
+.tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14)}
+main{padding:22px 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.kpi .v{font-size:24px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.c6{grid-column:span 6}.c7{grid-column:span 7}.c5{grid-column:span 5}.c12{grid-column:span 12}.c4{grid-column:span 4}.c8{grid-column:span 8}
+h3{font-size:15px;font-weight:650}
+.note{font-size:12.5px;color:var(--muted);margin-top:2px}
+.chart{position:relative;margin-top:8px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(31,42,68,.14);border-radius:8px;padding:6px 9px;font-size:12.5px;white-space:nowrap;display:none;z-index:5}
+.tip b{font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;margin-top:10px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.frow{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:10px;margin-top:9px;font-size:13px}
+.frow .bar{height:22px;background:#eef1f6;border-radius:4px;overflow:hidden}
+.frow .bar i{display:block;height:100%;background:var(--teal);border-radius:0 4px 4px 0;transition:width .4s}
+.frow .n{text-align:right;font-variant-numeric:tabular-nums}
+.frow .n small{display:block;color:var(--muted);font-size:11.5px}
+.frow.drop .n small{color:var(--coral);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th{font-weight:600;color:var(--muted);font-size:12px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:1px solid #f0f2f6;text-align:right;font-variant-numeric:tabular-nums}
+td.cell{position:relative}
+.ib{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.ib i{display:inline-block;height:8px;border-radius:2px;background:var(--teal);opacity:.75}
+.heat td{text-align:center;font-size:12px;padding:6px 4px;border:2px solid #fff}
+.heat td:first-child,.heat td:nth-child(2){text-align:left;border:0;border-bottom:1px solid #f0f2f6}
+.heat td:nth-child(2){text-align:right}
+.heat th{text-align:center}
+.ins{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-top:10px}
+.ins li{background:#f6f8fb;border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.ins li b{display:block;margin-bottom:2px}
+footer{padding:14px 0 36px;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--navy)}
+.method{font-size:12.5px;color:var(--muted);margin-top:6px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.c6,.c7,.c5,.c4,.c8{grid-column:span 12}.frow{grid-template-columns:110px 1fr 90px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><a class="back" id="back" href="../../en/"></a><div class="langs" id="langs"></div></div>
+ <h1 id="title"></h1><p class="sub" id="sub"></p>
+ <div class="tags"><span>Google Analytics 4</span><span>BigQuery</span><span>SQL</span><span>Funnel</span><span>Cohorts</span><span>Attribution</span></div>
+</div></header>
+<main class="wrap">
+ <div class="kpis" id="kpis"></div>
+ <div class="grid">
+  <div class="card c6"><h3 id="h_du"></h3><div class="chart" id="ch_users"></div></div>
+  <div class="card c6"><h3 id="h_dr"></h3><div class="chart" id="ch_rev"></div></div>
+  <div class="card c7"><h3 id="h_funnel"></h3><p class="note" id="n_funnel"></p><div class="seg" id="seg"></div><div id="funnel"></div></div>
+  <div class="card c5"><h3 id="h_ins"></h3><ul class="ins" id="ins" style="grid-template-columns:1fr"></ul></div>
+  <div class="card c8"><h3 id="h_ch"></h3><div id="channels"></div></div>
+  <div class="card c4"><h3 id="h_dev"></h3><div id="devices"></div></div>
+  <div class="card c7"><h3 id="h_coh"></h3><p class="note" id="n_coh"></p><div id="cohorts" style="overflow-x:auto"></div></div>
+  <div class="card c5"><h3 id="h_co"></h3><div id="countries"></div></div>
+  <div class="card c12"><h3 id="h_pr"></h3><div id="products"></div></div>
+ </div>
+ <p class="method"><b id="h_method"></b> <span id="method"></span></p>
+</main>
+<footer class="wrap"><span id="author"></span> · <a href="https://revunov-data.github.io">revunov-data.github.io</a> · <a href="ga4_analysis.sql" id="sql"></a> · Data: Google Merchandise Store, bigquery-public-data.ga4_obfuscated_sample_ecommerce</footer>
+<script>
+const D={"kpi": {"users": 270154, "sessions": 360129, "buyers": 4419, "orders": 4452, "revenue": 362165.0, "cr": 1.6357336926345716, "aov": 81.34883198562444, "rpu": 1.3405872206223117}, "daily": [["2020-11-01", 2365, 2625, 13, 773.0], ["2020-11-02", 3262, 3731, 39, 4789.0], ["2020-11-03", 4648, 5356, 46, 3313.0], ["2020-11-04", 3734, 4344, 30, 2197.0], ["2020-11-05", 3272, 3846, 26, 1792.0], ["2020-11-06", 2813, 3332, 48, 3438.0], ["2020-11-07", 2004, 2283, 28, 2531.0], ["2020-11-08", 1919, 2170, 31, 3760.0], ["2020-11-09", 2805, 3282, 40, 2154.0], ["2020-11-10", 3260, 3835, 64, 4041.0], ["2020-11-11", 3296, 3820, 63, 4428.0], ["2020-11-12", 3179, 3702, 51, 3349.0], ["2020-11-13", 2860, 3347, 66, 5831.0], ["2020-11-14", 2076, 2369, 29, 2338.0], ["2020-11-15", 1957, 2214, 21, 1483.0], ["2020-11-16", 3085, 3541, 68, 5046.0], ["2020-11-17", 3449, 4079, 85, 6227.0], ["2020-11-18", 3505, 4133, 49, 4575.0], ["2020-11-19", 3566, 4197, 44, 5752.0], ["2020-11-20", 3477, 4141, 64, 8792.0], ["2020-11-21", 2755, 3198, 35, 4336.0], ["2020-11-22", 2359, 2689, 29, 3428.0], ["2020-11-23", 3421, 3968, 62, 8482.0], ["2020-11-24", 3821, 4441, 96, 10345.0], ["2020-11-25", 3988, 4619, 84, 8121.0], ["2020-11-26", 3626, 4190, 54, 4133.0], ["2020-11-27", 3512, 3985, 89, 6699.0], ["2020-11-28", 3010, 3396, 73, 6255.0], ["2020-11-29", 2887, 3262, 48, 3862.0], ["2020-11-30", 3971, 4593, 126, 11990.0], ["2020-12-01", 4308, 5000, 98, 6258.0], ["2020-12-02", 4101, 4814, 74, 5201.0], ["2020-12-03", 4464, 5200, 86, 4317.0], ["2020-12-04", 4131, 4725, 85, 6458.0], ["2020-12-05", 3082, 3510, 76, 6396.0], ["2020-12-06", 2948, 3339, 40, 2328.0], ["2020-12-07", 4709, 5461, 89, 8472.0], ["2020-12-08", 6689, 7588, 110, 8695.0], ["2020-12-09", 5531, 6290, 126, 10863.0], ["2020-12-10", 5241, 6011, 126, 10756.0], ["2020-12-11", 4948, 5617, 145, 10400.0], ["2020-12-12", 3750, 4143, 99, 6284.0], ["2020-12-13", 3402, 3710, 62, 4395.0], ["2020-12-14", 4552, 5106, 84, 8505.0], ["2020-12-15", 4992, 5759, 115, 9738.0], ["2020-12-16", 4820, 5542, 115, 11509.0], ["2020-12-17", 4711, 5356, 88, 6745.0], ["2020-12-18", 4261, 4843, 79, 6624.0], ["2020-12-19", 3236, 3595, 40, 2782.0], ["2020-12-20", 2966, 3296, 19, 1399.0], ["2020-12-21", 3627, 4017, 48, 3429.0], ["2020-12-22", 3405, 3848, 56, 3230.0], ["2020-12-23", 3123, 3448, 53, 4418.0], ["2020-12-24", 2601, 2804, 22, 1192.0], ["2020-12-25", 2491, 2648, 17, 552.0], ["2020-12-26", 2472, 2677, 16, 734.0], ["2020-12-27", 2493, 2680, 20, 1161.0], ["2020-12-28", 3042, 3358, 32, 2097.0], ["2020-12-29", 3124, 3439, 22, 1418.0], ["2020-12-30", 2955, 3215, 21, 1604.0], ["2020-12-31", 2444, 2629, 22, 2595.0], ["2021-01-01", 2160, 2311, 12, 975.0], ["2021-01-02", 2581, 2734, 14, 1026.0], ["2021-01-03", 2579, 2791, 14, 552.0], ["2021-01-04", 3079, 3373, 16, 834.0], ["2021-01-05", 4101, 4495, 27, 1143.0], ["2021-01-06", 5486, 6002, 28, 2000.0], ["2021-01-07", 4171, 4668, 25, 1452.0], ["2021-01-08", 3803, 4266, 34, 1699.0], ["2021-01-09", 2958, 3268, 18, 1363.0], ["2021-01-10", 2772, 3005, 14, 974.0], ["2021-01-11", 3606, 3958, 26, 1496.0], ["2021-01-12", 4195, 4730, 43, 2547.0], ["2021-01-13", 4131, 4577, 34, 1858.0], ["2021-01-14", 3909, 4374, 47, 3274.0], ["2021-01-15", 3550, 3941, 38, 2071.0], ["2021-01-16", 2892, 3183, 23, 1461.0], ["2021-01-17", 2716, 2991, 14, 481.0], ["2021-01-18", 3226, 3616, 18, 1223.0], ["2021-01-19", 3713, 4190, 47, 3756.0], ["2021-01-20", 4222, 4818, 94, 6706.0], ["2021-01-21", 4198, 4697, 49, 4206.0], ["2021-01-22", 3605, 4101, 86, 5552.0], ["2021-01-23", 2824, 3144, 42, 2747.0], ["2021-01-24", 2701, 2977, 35, 2408.0], ["2021-01-25", 3507, 3919, 58, 3353.0], ["2021-01-26", 3586, 4099, 51, 1259.0], ["2021-01-27", 4017, 4606, 49, 457.0], ["2021-01-28", 3735, 4228, 56, 128.0], ["2021-01-29", 3386, 3799, 51, 190.0], ["2021-01-30", 2610, 2908, 28, 159.0], ["2021-01-31", 2546, 2849, 17, 0.0]], "funnel": {"All": [269792, 61252, 12545, 9715, 9714, 5751, 4419], "desktop": [158646, 36323, 7384, 5665, 5663, 3352, 2541], "mobile": [109005, 24810, 5142, 3968, 3969, 2387, 1851], "tablet": [6238, 1443, 276, 219, 219, 134, 97]}, "channels": [["google / organic", 103487, 1229, 95775], ["(direct) / (none)", 75951, 1054, 79650], ["<Other> / <Other>", 51037, 499, 35470], ["<Other> / referral", 32880, 468, 37000], ["shop.googlemerchandisestore.com / referral", 26065, 568, 46521], ["(data deleted) / (data deleted)", 17948, 680, 50064], ["google / cpc", 15527, 152, 9056], ["<Other> / organic", 10095, 97, 8232], ["<Other> / (data deleted)", 393, 9, 397]], "devices": [["desktop", 158917, 2541, 208815], ["mobile", 109195, 1851, 146768], ["tablet", 6250, 97, 6582]], "countries": [["United States", 118493, 1942, 160573], ["India", 25367, 406, 34986], ["Canada", 20268, 355, 32799], ["United Kingdom", 8527, 137, 11458], ["Spain", 5044, 84, 7681], ["France", 5381, 93, 6650], ["China", 4620, 68, 6623], ["Japan", 3547, 68, 5752], ["Turkey", 2733, 52, 5345], ["Germany", 4866, 74, 5288]], "cohorts": [["2020-11-02", 19374, 6.3, 3.4, 2.4, 2.3, 2.0, 1.3, 0.6, 0.4], ["2020-11-09", 16232, 6.7, 3.1, 2.6, 2.5, 1.5, 0.8, 0.4, 0.6], ["2020-11-16", 18167, 5.8, 3.3, 2.4, 1.8, 0.7, 0.4, 0.5, 0.5], ["2020-11-23", 20072, 5.1, 2.7, 1.6, 0.8, 0.5, 0.5, 0.5, 0.4], ["2020-11-30", 22034, 5.4, 2.2, 0.9, 0.6, 0.7, 0.5, 0.4, 0.4], ["2020-12-07", 28545, 3.3, 0.9, 0.7, 1.0, 0.6, 0.4, 0.4, null], ["2020-12-14", 24839, 2.9, 0.9, 1.3, 0.9, 0.6, 0.5, null, null], ["2020-12-21", 17430, 2.6, 1.2, 1.0, 0.6, 0.4, null, null, null], ["2020-12-28", 16615, 2.5, 0.9, 0.6, 0.5, null, null, null, null], ["2021-01-04", 22908, 3.2, 1.2, 0.9, null, null, null, null, null], ["2021-01-11", 21433, 3.7, 1.4, null, null, null, null, null, null], ["2021-01-18", 20698, 4.1, null, null, null, null, null, null, null], ["2021-01-25", 19442, null, null, null, null, null, null, null, null]], "products": [["Google Zip Hoodie F/C", 273, 13788], ["Google Crewneck Sweatshirt Navy", 236, 10714], ["Google Men's Tech Fleece Grey", 134, 9965], ["Google Badge Heavyweight Pullover Black", 201, 9712], ["Super G Unisex Joggers", 308, 9529], ["Google Crewneck Sweatshirt Green", 184, 8382], ["Google Sherpa Zip Hoodie Charcoal", 115, 6397], ["Google Men's Puff Jacket Black", 64, 6187], ["Google Men's Tech Fleece Vest Charcoal", 84, 5549], ["Google Women's Puff Jacket Black", 57, 5313]]}, T={"en": {"title": "Google Merchandise Store: GA4 e-commerce analysis", "sub": "Raw GA4 events in BigQuery (public obfuscated sample), 1 Nov 2020 – 31 Jan 2021. SQL → aggregated export → this dashboard.", "k_users": "Users", "k_sessions": "Sessions", "k_buyers": "Buyers", "k_revenue": "Revenue", "k_cr": "User conversion", "k_aov": "Average order", "daily_users": "Active users per day", "daily_rev": "Revenue per day, $", "funnel": "Purchase funnel", "funnel_note": "Users who triggered each event. % = from the previous step.", "all": "All", "desktop": "Desktop", "mobile": "Mobile", "tablet": "Tablet", "steps": ["Page view", "Product view", "Add to cart", "Begin checkout", "Shipping info", "Payment info", "Purchase"], "channels": "Acquisition channels (first touch)", "ch_cols": ["Source / medium", "Users", "Conversion", "Revenue", "$ per user"], "devices": "Devices", "countries": "Top-10 countries by revenue", "co_cols": ["Country", "Users", "Conversion", "Revenue"], "cohorts": "Weekly retention cohorts", "cohort_note": "Share of the cohort active N weeks after the first visit.", "c_cols": ["Cohort (week)", "Users", "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"], "products": "Top-10 products by revenue", "p_cols": ["Product", "Units", "Revenue"], "insights": "Key findings", "ins": ["<b>The leak is at the product page.</b> Only 22.7% of visitors open a product, and only 20.5% of product viewers add it to the cart. Once in the cart, most people go on to checkout. The biggest lever is the product page: photos, price visibility, the size guide.", "<b>The payment step loses 40.8% of checkouts.</b> 59.2% of users who entered shipping info reach payment. Check payment methods, delivery costs shown late and errors in the form.", "<b>Paid search is one of the weakest channels.</b> google / cpc converts at 1.0%, against 1.2% for organic and 2.2% for referrals from the brand's own shop domain. Before scaling the ad budget, review keywords and landing pages.", "<b>Holiday shoppers do not come back.</b> Week-1 retention fell from 5.8% for November cohorts to 2.9% for December cohorts. Post-holiday CRM (email, remarketing) is a clear opportunity.", "<b>Mobile is not the problem.</b> Mobile conversion is 1.7%, while desktop is 1.6%. The United States brings 44.3% of revenue."], "method": "Method", "method_txt": "Users = distinct user_pseudo_id; sessions = user + ga_session_id; conversion = buyers / users. The funnel is open: a user counts at a step if the event happened at any time. The dataset is obfuscated by Google, so some values are shown as &lt;Other&gt; or (data deleted).", "sql": "SQL query", "back": "← Portfolio", "author": "Author: Mykhailo Revunov"}, "ua": {"title": "Google Merchandise Store: аналіз e-commerce у GA4", "sub": "Сирі події GA4 у BigQuery (публічний знеособлений датасет), 1 листопада 2020 – 31 січня 2021. SQL → агрегований експорт → цей дашборд.", "k_users": "Користувачі", "k_sessions": "Сесії", "k_buyers": "Покупці", "k_revenue": "Виручка", "k_cr": "Конверсія користувачів", "k_aov": "Середній чек", "daily_users": "Активні користувачі за день", "daily_rev": "Виручка за день, $", "funnel": "Воронка покупки", "funnel_note": "Користувачі, у яких була подія. % — від попереднього кроку.", "all": "Усі", "desktop": "Десктоп", "mobile": "Мобільні", "tablet": "Планшети", "steps": ["Перегляд сторінки", "Перегляд товару", "Додано в кошик", "Початок оформлення", "Дані доставки", "Дані оплати", "Покупка"], "channels": "Канали залучення (перше джерело)", "ch_cols": ["Джерело / канал", "Користувачі", "Конверсія", "Виручка", "$ на користувача"], "devices": "Пристрої", "countries": "Топ-10 країн за виручкою", "co_cols": ["Країна", "Користувачі", "Конверсія", "Виручка"], "cohorts": "Тижневі когорти утримання", "cohort_note": "Частка когорти, активна через N тижнів після першого візиту.", "c_cols": ["Когорта (тиждень)", "Користувачі", "Т1", "Т2", "Т3", "Т4", "Т5", "Т6", "Т7", "Т8"], "products": "Топ-10 товарів за виручкою", "p_cols": ["Товар", "Штук", "Виручка"], "insights": "Головні висновки", "ins": ["<b>Втрати — на сторінці товару.</b> Лише 22,7% відвідувачів відкривають товар, і лише 20,5% із них додають його в кошик. Після кошика більшість переходить до оформлення. Головний важіль — картка товару: фото, видимість ціни, таблиця розмірів.", "<b>Крок оплати втрачає 40,8% оформлень.</b> До оплати доходять 59,2% тих, хто ввів дані доставки. Варто перевірити способи оплати, вартість доставки, яку показують надто пізно, і помилки у формі.", "<b>Платний пошук — один із найслабших каналів.</b> Конверсія google / cpc — 1,0%, органіки — 1,2%, а переходів із власного домену магазину — 2,2%. Перш ніж збільшувати рекламний бюджет, варто переглянути ключові слова та посадкові сторінки.", "<b>Святкові покупці не повертаються.</b> Утримання на 1-му тижні впало з 5,8% у листопадових когорт до 2,9% у грудневих. Тут явна можливість для CRM після свят: розсилок і ремаркетингу.", "<b>Мобільні — не проблема.</b> Конверсія з мобільних — 1,7%, з десктопа — 1,6%. США приносять 44,3% виручки."], "method": "Методика", "method_txt": "Користувачі — унікальні user_pseudo_id; сесії — користувач + ga_session_id; конверсія — покупці / користувачі. Воронка відкрита: користувач зараховується на крок, якщо подія була будь-коли. Датасет знеособлений Google, тому частина значень показана як &lt;Other&gt; або (data deleted).", "sql": "SQL-запит", "back": "← Портфоліо", "author": "Автор: Михайло Ревунов"}, "ru": {"title": "Google Merchandise Store: анализ e-commerce в GA4", "sub": "Сырые события GA4 в BigQuery (публичный обезличенный датасет), 1 ноября 2020 – 31 января 2021. SQL → агрегированный экспорт → этот дашборд.", "k_users": "Пользователи", "k_sessions": "Сессии", "k_buyers": "Покупатели", "k_revenue": "Выручка", "k_cr": "Конверсия пользователей", "k_aov": "Средний чек", "daily_users": "Активные пользователи за день", "daily_rev": "Выручка за день, $", "funnel": "Воронка покупки", "funnel_note": "Пользователи, у которых было событие. % — от предыдущего шага.", "all": "Все", "desktop": "Десктоп", "mobile": "Мобильные", "tablet": "Планшеты", "steps": ["Просмотр страницы", "Просмотр товара", "Добавление в корзину", "Начало оформления", "Данные доставки", "Данные оплаты", "Покупка"], "channels": "Каналы привлечения (первый источник)", "ch_cols": ["Источник / канал", "Пользователи", "Конверсия", "Выручка", "$ на пользователя"], "devices": "Устройства", "countries": "Топ-10 стран по выручке", "co_cols": ["Страна", "Пользователи", "Конверсия", "Выручка"], "cohorts": "Недельные когорты удержания", "cohort_note": "Доля когорты, активная через N недель после первого визита.", "c_cols": ["Когорта (неделя)", "Пользователи", "Н1", "Н2", "Н3", "Н4", "Н5", "Н6", "Н7", "Н8"], "products": "Топ-10 товаров по выручке", "p_cols": ["Товар", "Штук", "Выручка"], "insights": "Главные выводы", "ins": ["<b>Потери — на карточке товара.</b> Только 22,7% посетителей открывают товар, и только 20,5% из них добавляют его в корзину. После корзины большинство переходит к оформлению. Главный рычаг — карточка товара: фото, видимость цены, таблица размеров.", "<b>Шаг оплаты теряет 40,8% оформлений.</b> До оплаты доходят 59,2% тех, кто ввёл данные доставки. Стоит проверить способы оплаты, стоимость доставки, которую показывают слишком поздно, и ошибки в форме.", "<b>Платный поиск — один из самых слабых каналов.</b> Конверсия google / cpc — 1,0%, органики — 1,2%, а переходов с собственного домена магазина — 2,2%. Прежде чем увеличивать рекламный бюджет, стоит пересмотреть ключевые слова и посадочные страницы.", "<b>Праздничные покупатели не возвращаются.</b> Удержание на 1-й неделе упало с 5,8% у ноябрьских когорт до 2,9% у декабрьских. Здесь явная возможность для CRM после праздников: рассылок и ремаркетинга.", "<b>Мобильные — не проблема.</b> Конверсия с мобильных — 1,7%, с десктопа — 1,6%. США приносят 44,3% выручки."], "method": "Методика", "method_txt": "Пользователи — уникальные user_pseudo_id; сессии — пользователь + ga_session_id; конверсия — покупатели / пользователи. Воронка открытая: пользователь засчитывается на шаг, если событие было когда-либо. Датасет обезличен Google, поэтому часть значений показана как &lt;Other&gt; или (data deleted).", "sql": "SQL-запрос", "back": "← Портфолио", "author": "Автор: Михаил Ревунов"}, "es": {"title": "Google Merchandise Store: análisis de e-commerce en GA4", "sub": "Eventos brutos de GA4 en BigQuery (muestra pública anonimizada), 1 nov 2020 – 31 ene 2021. SQL → exportación agregada → este dashboard.", "k_users": "Usuarios", "k_sessions": "Sesiones", "k_buyers": "Compradores", "k_revenue": "Ingresos", "k_cr": "Conversión de usuarios", "k_aov": "Ticket medio", "daily_users": "Usuarios activos por día", "daily_rev": "Ingresos por día, $", "funnel": "Embudo de compra", "funnel_note": "Usuarios con cada evento. % = respecto al paso anterior.", "all": "Todos", "desktop": "Escritorio", "mobile": "Móvil", "tablet": "Tablet", "steps": ["Vista de página", "Vista de producto", "Añadir al carrito", "Inicio del checkout", "Datos de envío", "Datos de pago", "Compra"], "channels": "Canales de adquisición (primer contacto)", "ch_cols": ["Fuente / medio", "Usuarios", "Conversión", "Ingresos", "$ por usuario"], "devices": "Dispositivos", "countries": "Top-10 países por ingresos", "co_cols": ["País", "Usuarios", "Conversión", "Ingresos"], "cohorts": "Cohortes semanales de retención", "cohort_note": "Porcentaje de la cohorte activo N semanas después de la primera visita.", "c_cols": ["Cohorte (semana)", "Usuarios", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"], "products": "Top-10 productos por ingresos", "p_cols": ["Producto", "Unidades", "Ingresos"], "insights": "Conclusiones clave", "ins": ["<b>La fuga está en la ficha de producto.</b> Solo el 22,7% de los visitantes abre un producto, y solo el 20,5% de ellos lo añade al carrito. Desde el carrito, la mayoría pasa al checkout. La mayor palanca es la ficha de producto: fotos, visibilidad del precio, guía de tallas.", "<b>El paso de pago pierde el 40,8% de los checkouts.</b> Solo el 59,2% de quienes introducen los datos de envío llega al pago. Conviene revisar los métodos de pago, los gastos de envío mostrados tarde y los errores del formulario.", "<b>La búsqueda de pago es uno de los canales más débiles.</b> google / cpc convierte al 1,0%, frente al 1,2% del orgánico y el 2,2% de las visitas desde el propio dominio de la tienda. Antes de ampliar el presupuesto, conviene revisar palabras clave y landing pages.", "<b>Los compradores de las fiestas no vuelven.</b> La retención en la semana 1 cayó del 5,8% en las cohortes de noviembre al 2,9% en las de diciembre. Hay una oportunidad clara para el CRM después de las fiestas: email y remarketing.", "<b>El móvil no es el problema.</b> La conversión en móvil es del 1,7%, frente al 1,6% en escritorio. Estados Unidos aporta el 44,3% de los ingresos."], "method": "Metodología", "method_txt": "Usuarios = user_pseudo_id únicos; sesiones = usuario + ga_session_id; conversión = compradores / usuarios. El embudo es abierto: un usuario cuenta en un paso si el evento ocurrió en algún momento. Google anonimizó el dataset, por eso algunos valores aparecen como &lt;Other&gt; o (data deleted).", "sql": "Consulta SQL", "back": "← Portafolio", "author": "Autor: Mykhailo Revunov"}}, LOC={"en": "en-US", "ua": "uk-UA", "ru": "ru-RU", "es": "es-ES"};
+let L=(new URLSearchParams(location.search).get('lang')||'en').toLowerCase(); if(!T[L])L='en';
+const t=T[L], loc=LOC[L];
+document.documentElement.lang=L==='ua'?'uk':L;
+const nf=(v,d=0)=>new Intl.NumberFormat(loc,{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+const usd=(v,d=0)=>'$'+nf(v,d);
+const pct=(v,d=1)=>nf(v,d)+'%';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// texts
+document.title=t.title;
+for(const [id,key] of [['title','title'],['sub','sub'],['h_du','daily_users'],['h_dr','daily_rev'],['h_funnel','funnel'],['n_funnel','funnel_note'],['h_ins','insights'],['h_ch','channels'],['h_dev','devices'],['h_coh','cohorts'],['n_coh','cohort_note'],['h_co','countries'],['h_pr','products'],['h_method','method'],['sql','sql'],['back','back'],['author','author']]) $(id).textContent=t[key];
+$('method').innerHTML=t.method_txt;
+$('back').href='../../'+L+'/';
+$('langs').innerHTML=['ua','ru','en','es'].map(l=>`<a href="?lang=${l}" class="${l===L?'on':''}">${l.toUpperCase()}</a>`).join('');
+// KPIs
+const K=D.kpi;
+$('kpis').innerHTML=[[t.k_users,nf(K.users)],[t.k_sessions,nf(K.sessions)],[t.k_buyers,nf(K.buyers)],[t.k_revenue,usd(K.revenue)],[t.k_cr,pct(K.cr,2)],[t.k_aov,usd(K.aov,2)]]
+ .map(([l,v])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+// daily charts (SVG)
+const dfmt=s=>new Date(s+'T00:00:00').toLocaleDateString(loc,{day:'numeric',month:'short'});
+function timeChart(el,vals,kind,fmt,color){
+ const W=560,H=200,m={l:44,r:8,t:8,b:22},w=W-m.l-m.r,h=H-m.t-m.b,n=vals.length;
+ const max=Math.max(...vals)*1.08, x=i=>m.l+(i+.5)*w/n, y=v=>m.t+h-v/max*h;
+ const ticks=[0,.25,.5,.75,1].map(f=>max*f);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ ticks.forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f5"/><text x="${m.l-6}" y="${y(v)+4}" font-size="10" fill="#8a92a6" text-anchor="end">${fmt(v,true)}</text>`});
+ D.daily.forEach((r,i)=>{ if(r[0].endsWith('-01')) s+=`<text x="${x(i)}" y="${H-6}" font-size="10" fill="#8a92a6" text-anchor="middle">${dfmt(r[0])}</text>`;});
+ if(kind==='bar'){const bw=Math.max(1,w/n-2); vals.forEach((v,i)=>{s+=`<rect x="${x(i)-bw/2}" y="${y(v)}" width="${bw}" height="${m.t+h-y(v)}" rx="1.5" fill="${color}"/>`});}
+ else{ s+=`<path d="${vals.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('')}" fill="none" stroke="${color}" stroke-width="2"/>`;}
+ s+=`<line class="cross" x1="0" x2="0" y1="${m.t}" y2="${m.t+h}" stroke="#1F2A44" stroke-opacity=".35" style="display:none"/><circle class="dot" r="4" fill="${color}" stroke="#fff" stroke-width="2" style="display:none"/>`;
+ s+=`<rect x="${m.l}" y="${m.t}" width="${w}" height="${h}" fill="transparent" class="hit"/></svg><div class="tip"></div>`;
+ el.innerHTML=s;
+ const svg=el.querySelector('svg'),tip=el.querySelector('.tip'),cross=el.querySelector('.cross'),dot=el.querySelector('.dot');
+ svg.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;let i=Math.floor((px-m.l)/w*n);i=Math.max(0,Math.min(n-1,i));
+  cross.style.display='';cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));
+  if(kind!=='bar'){dot.style.display='';dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(vals[i]));}
+  tip.style.display='block';tip.innerHTML=`${dfmt(D.daily[i][0])}: <b>${fmt(vals[i])}</b>`;
+  const tx=x(i)/W*r.width;tip.style.left=Math.min(r.width-tip.offsetWidth,Math.max(0,tx-tip.offsetWidth/2))+'px';tip.style.top='-6px';});
+ svg.addEventListener('mouseleave',()=>{tip.style.display='none';cross.style.display='none';dot.style.display='none'});
+}
+const short=(v,ax)=>ax&&v>=1000?nf(v/1000,v>=10000?0:1)+'k':nf(v);
+timeChart($('ch_users'),D.daily.map(r=>r[1]),'line',(v,ax)=>short(v,ax),'#273352');
+timeChart($('ch_rev'),D.daily.map(r=>r[4]),'bar',(v,ax)=>ax?'$'+short(v,true):usd(v),'#2a9d8f');
+// funnel
+const devs=['All','desktop','mobile','tablet'];let cur='All';
+function drawFunnel(){const f=D.funnel[cur];let worst=1;for(let i=1;i<f.length;i++){if(i>1&&f[i]/f[i-1]<f[worst]/f[worst-1])worst=i}
+ $('funnel').innerHTML=f.map((v,i)=>`<div class="frow ${i===worst?'drop':''}"><span>${t.steps[i]}</span><span class="bar"><i style="width:${Math.max(.6,v/f[0]*100)}%"></i></span><span class="n">${nf(v)}<small>${i?pct(v/f[i-1]*100):'100%'}</small></span></div>`).join('');}
+$('seg').innerHTML=devs.map(d=>`<button data-d="${d}" class="${d===cur?'on':''}">${t[d.toLowerCase()]}</button>`).join('');
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.d;[...$('seg').children].forEach(x=>x.classList.toggle('on',x===b));drawFunnel();});
+drawFunnel();
+// insights
+$('ins').innerHTML=t.ins.map(s=>`<li>${s}</li>`).join('');
+// tables
+function table(cols,rows){return `<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+const ib=(txt,v,max,color)=>`<span class="ib">${txt}<i style="width:${Math.max(2,v/max*70)}px;background:${color||'var(--teal)'}"></i></span>`;
+const crMax=Math.max(...D.channels.map(r=>r[2]/r[1]));
+const uMax=Math.max(...D.channels.map(r=>r[1]));
+$('channels').innerHTML=table(t.ch_cols,D.channels.map(r=>[esc(r[0]),ib(nf(r[1]),r[1],uMax,'#273352'),ib(pct(r[2]/r[1]*100,2),r[2]/r[1],crMax),usd(r[3]),usd(r[3]/r[1],2)]));
+$('devices').innerHTML=table([t.devices,t.ch_cols[1],t.ch_cols[2],t.ch_cols[3]],D.devices.map(r=>[t[r[0]]||r[0],nf(r[1]),pct(r[2]/r[1]*100,2),usd(r[3])]));
+const cMax=Math.max(...D.countries.map(r=>r[3]));
+$('countries').innerHTML=table(t.co_cols,D.countries.map(r=>[esc(r[0]),nf(r[1]),pct(r[2]/r[1]*100,2),ib(usd(r[3]),r[3],cMax)]));
+const pMax=D.products[0][2];
+$('products').innerHTML=table(t.p_cols,D.products.map(r=>[esc(r[0]),nf(r[1]),ib(usd(r[2]),r[2],pMax)]));
+// cohort heatmap
+const hmax=Math.max(...D.cohorts.flatMap(r=>r.slice(2).filter(v=>v!=null)));
+const mix=(a,b,f)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
+$('cohorts').innerHTML=`<table class="heat"><thead><tr>${t.c_cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${D.cohorts.map(r=>`<tr><td>${dfmt(r[0])}</td><td>${nf(r[1])}</td>${r.slice(2).map(v=>{if(v==null)return '<td></td>';const f=Math.sqrt(v/hmax);return `<td style="background:${mix('eef7f6','1f6f66',f)};color:${f>.6?'#fff':'#1F2A44'}">${nf(v,1)}%</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+</script>
+</body>
+</html>
