@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A/B test: Cookie Cats — Mykhailo Revunov</title>
+<title>A/B test: Cookie Cats</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;color:#1F2A44;background:#F6F7FB;line-height:1.55}
-header{background:#273352;color:#fff;padding:18px 0}header a{color:#fff;text-decoration:none;opacity:.85;font-size:14px;margin-right:18px}
+header{background:#273352;color:#fff;padding:18px 0}header a{color:#fff;text-decoration:none;opacity:.85;font-size:14px;margin-right:18px}header a.lg{margin:0 0 0 4px;padding:2px 9px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:12.5px}header a.lg.on{background:#fff;color:#273352;opacity:1;font-weight:600}
 .wrap{max-width:980px;margin:0 auto;padding:0 22px}
 main{background:#fff;border:1px solid #E3E6EE;border-radius:14px;padding:12px 34px 30px;margin:22px auto}
 .md h1{font-size:28px;margin:22px 0 8px}.md h2{font-size:20px;margin:28px 0 6px;padding-top:10px;border-top:1px solid #E3E6EE}
@@ -90,7 +90,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .hl .vm { color: #19177C } /* Name.Variable.Magic */
 .hl .il { color: #666 } /* Literal.Number.Integer.Long */
 </style></head><body>
-<header><div class="wrap"><a href="../../en/">← Portfolio</a><a href="cookie_cats_ab_test.ipynb" download>⬇ Download .ipynb</a><a href="https://www.kaggle.com/datasets/yufengsui/mobile-games-ab-testing">Dataset (Kaggle)</a></div></header>
+<header><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span><a href="../../en/">← Portfolio</a><a href="cookie_cats_ab_test.ipynb" download>⬇ Download .ipynb</a><a href="https://www.kaggle.com/datasets/yufengsui/mobile-games-ab-testing">Dataset (Kaggle)</a></span><span><a class="lg" href="ua.html">UA</a><a class="lg" href="ru.html">RU</a><a class="lg on" href="index.html">EN</a><a class="lg" href="es.html">ES</a></span></div></header>
 <main class="wrap"><div class="md"><h1>A/B test: moving the progress gate in <em>Cookie Cats</em></h1>
 <p><strong>Author:</strong> Mykhailo Revunov · <a href="https://revunov-data.github.io">revunov-data.github.io</a></p>
 <p><strong>Business question.</strong> <em>Cookie Cats</em> is a mobile puzzle game. At a certain level, players hit a <strong>gate</strong>: they wait or pay before they can continue. The team tested moving the first gate from <strong>level 30</strong> (control, <code>gate_30</code>) to <strong>level 40</strong> (test, <code>gate_40</code>). Players were randomly assigned at install.</p>

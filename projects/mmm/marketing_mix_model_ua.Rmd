@@ -1,0 +1,412 @@
+---
+title: "Marketing Mix Modeling: які канали насправді приносять виручку?"
+subtitle: "Тижнева виручка та витрати на ТБ, зовнішню рекламу, пресу, Facebook і платний пошук · R"
+author: "Михайло Ревунов · revunov-data.github.io"
+date: "Грудень 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: hide
+    theme: flatly
+    df_print: kable
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, error = TRUE,
+                      fig.width = 9, fig.height = 4.2, dpi = 110, fig.align = "center")
+library(tidyverse)
+library(scales)
+library(patchwork)
+library(knitr)
+library(Robyn)   # only used for its public demo dataset
+
+theme_set(theme_minimal(base_size = 11) +
+          theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"),
+                legend.position = "bottom"))
+
+channels <- c("tv_S", "ooh_S", "print_S", "facebook_S", "search_S")
+lab <- c(tv_S = "ТБ", ooh_S = "Зовнішня реклама", print_S = "Преса", facebook_S = "Facebook", search_S = "Платний пошук")
+base_lab <- "База"
+pal <- setNames(c("#1f3a5f", "#e9c46a", "#8d99ae", "#2a9d8f", "#e76f51", "#d9dee7"), c(lab, base_lab))
+
+# number formats for this language
+bm <- " "; dm <- ","
+num   <- function(x, accuracy = NULL) number(x, accuracy, big.mark = bm, decimal.mark = dm)
+pct   <- function(x, accuracy = NULL) percent(x, accuracy, big.mark = bm, decimal.mark = dm)
+money <- label_dollar(scale_cut = cut_short_scale(), big.mark = bm, decimal.mark = dm)
+and_  <- " і "
+# safe inline values: show "?" instead of stopping the whole report
+safe <- function(x) tryCatch(x, error = function(e) "?")
+```
+
+# 1. Бізнес-питання
+
+Компанія щотижня витрачає гроші на п'ять медіаканалів. Маркетинговий директор хоче знати:
+
+1. **Скільки виручки насправді приносить кожен канал?** Виручку також дають сам бренд, сезонність, конкуренти та події, тому ефект реклами треба відокремити від усього іншого.
+2. **Яка віддача з кожного євро (ROI) і наскільки ми в ній впевнені?**
+3. **Як розподілити той самий бюджет, щоб заробити більше?**
+
+Рандомізований A/B-тест тут неможливий: ТБ і білборди не покажеш випадковій половині країни. Стандартна відповідь — **Marketing Mix Model (MMM)**: регресія виручки на витрати на рекламу та контрольні змінні з двома маркетинговими перетвореннями:
+
+* **Adstock (відкладений ефект).** Реклама, яку побачили цього тижня, працює і наступного. Витрати перетворюються на «пам'ять», що згасає: `adstock[t] = spend[t] + θ · adstock[t-1]`.
+* **Насичення (спадна віддача).** Кожне додаткове євро приносить менше, ніж попереднє: `effect = 1 − exp(−adstock / scale)`.
+
+**Дані:** відкритий демо-датасет *Robyn* від Meta, 208 тижнів виручки, витрат на рекламу та контрольних змінних.
+
+```{r data}
+data("dt_simulated_weekly")
+df <- dt_simulated_weekly %>%
+  mutate(DATE = as.Date(DATE)) %>%
+  arrange(DATE)
+write_csv(df, "dt_simulated_weekly.csv")
+
+n <- nrow(df)
+spend_tot <- colSums(df[channels])
+glimpse(df)
+```
+
+Період: **`r safe(format(min(df$DATE), "%d.%m.%Y"))` – `r safe(format(max(df$DATE), "%d.%m.%Y"))`** (`r safe(n)` тижнів). Загальна виручка — **`r safe(money(sum(df$revenue)))`**, загальні витрати на рекламу — **`r safe(money(sum(spend_tot)))`**.
+
+# 2. Розвідувальний аналіз
+
+```{r eda, fig.height = 6.5}
+p1 <- ggplot(df, aes(DATE, revenue)) +
+  geom_line(colour = "#1f3a5f", linewidth = .7) +
+  scale_y_continuous(labels = money) +
+  labs(title = "Тижнева виручка", x = NULL, y = NULL)
+
+p2 <- df %>%
+  select(DATE, all_of(channels)) %>%
+  pivot_longer(-DATE, names_to = "ch", values_to = "spend") %>%
+  mutate(ch = factor(lab[ch], levels = lab)) %>%
+  ggplot(aes(DATE, spend, fill = ch)) +
+  geom_area(alpha = .9) +
+  scale_fill_manual(values = pal, name = NULL) +
+  scale_y_continuous(labels = money) +
+  labs(title = "Тижневі витрати на рекламу за каналами", x = NULL, y = NULL)
+
+p1 / p2
+```
+
+```{r eda2, fig.height = 3.6}
+share <- tibble(channel = factor(lab[channels], levels = lab), spend = spend_tot) %>%
+  mutate(share = spend / sum(spend))
+
+cors <- df %>% select(revenue, all_of(channels), competitor_sales_B, newsletter) %>% cor()
+cor_tbl <- tibble(variable = colnames(cors)[-1], r = cors["revenue", -1]) %>%
+  mutate(variable = recode(variable, !!!lab, competitor_sales_B = "Продажі конкурентів", newsletter = "Розсилка"),
+         variable = fct_reorder(variable, r))
+
+q1 <- ggplot(share, aes(share, fct_rev(channel), fill = channel)) +
+  geom_col(width = .65, show.legend = FALSE) +
+  geom_text(aes(label = pct(share, 1)), hjust = -.15, size = 3.4) +
+  scale_fill_manual(values = pal) +
+  scale_x_continuous(labels = function(x) pct(x), expand = expansion(c(0, .15))) +
+  labs(title = "Частка рекламного бюджету", x = NULL, y = NULL)
+
+q2 <- ggplot(cor_tbl, aes(r, variable)) +
+  geom_col(fill = "#2a9d8f", width = .65) +
+  geom_text(aes(label = num(r, .01)), hjust = ifelse(cor_tbl$r > 0, -.15, 1.15), size = 3.4) +
+  scale_x_continuous(limits = c(min(0, min(cor_tbl$r)) - .1, 1.05), labels = function(x) num(x)) +
+  labs(title = "Кореляція з виручкою", x = NULL, y = NULL)
+
+q1 + q2
+```
+
+Прості кореляції — це перший погляд, а не відповідь. Витрати зазвичай зростають у ті самі тижні, що й попит (Різдво, кампанії), тому канал може корелювати з виручкою, не спричиняючи її. Модель нижче враховує тренд, сезонність, конкурентів і події.
+
+# 3. Модель
+
+## 3.1 Ознаки
+
+```{r features}
+doy <- as.numeric(format(df$DATE, "%j"))
+base_df <- tibble(
+  revenue    = df$revenue,
+  trend      = seq_len(n),
+  sin1       = sin(2 * pi * doy / 365.25), cos1 = cos(2 * pi * doy / 365.25),
+  sin2       = sin(4 * pi * doy / 365.25), cos2 = cos(4 * pi * doy / 365.25),
+  competitor = df$competitor_sales_B,
+  event1     = as.integer(df$events == "event1"),
+  event2     = as.integer(df$events == "event2"),
+  newsletter = df$newsletter
+)
+
+adstock <- function(x, theta) as.numeric(stats::filter(x, theta, method = "recursive"))
+
+# media columns: adstock -> saturation; scale = k * mean of non-zero adstocked spend
+make_X <- function(theta, k) {
+  X <- base_df
+  sc <- setNames(numeric(length(channels)), channels)
+  for (ch in channels) {
+    a <- adstock(df[[ch]], theta[ch])
+    sc[ch] <- k[ch] * mean(a[a > 0])
+    X[[ch]] <- 1 - exp(-a / sc[ch])
+  }
+  list(X = X, sc = sc)
+}
+```
+
+Контрольні змінні: лінійний тренд, річна сезонність (дві пари членів Фур'є), продажі конкурентів, дві фіктивні змінні подій і розсилка.
+
+## 3.2 Підбір adstock і насичення
+
+Кожен канал має два гіперпараметри: згасання **θ** і масштаб насичення **k**. Я підбираю їх покоординатним спуском, мінімізуючи AIC. Обмеження: усі коефіцієнти реклами мають бути додатними, бо реклама не може знищувати виручку. Традиційним медіа (ТБ, зовнішня реклама, преса) дозволено довший відкладений ефект, ніж цифровим.
+
+```{r tuning}
+grid_theta <- list(tv_S = seq(0, .8, .1), ooh_S = seq(0, .8, .1), print_S = seq(0, .8, .1),
+                   facebook_S = seq(0, .5, .1), search_S = seq(0, .5, .1))
+grid_k <- c(.5, 1, 2, 4)
+
+score <- function(theta, k) {
+  m <- lm(revenue ~ ., data = make_X(theta, k)$X)
+  b <- coef(m)[channels]
+  if (anyNA(b) || any(b <= 0)) return(Inf)
+  AIC(m)
+}
+
+theta <- c(tv_S = .3, ooh_S = .3, print_S = .3, facebook_S = .1, search_S = .1)
+k     <- setNames(rep(1, 5), channels)
+best  <- score(theta, k)
+for (round in 1:3) {
+  for (ch in channels) {
+    for (th in grid_theta[[ch]]) for (kk in grid_k) {
+      t2 <- theta; t2[ch] <- th
+      k2 <- k;     k2[ch] <- kk
+      s <- score(t2, k2)
+      if (s < best) { best <- s; theta <- t2; k <- k2 }
+    }
+  }
+}
+
+fx  <- make_X(theta, k)
+X   <- fx$X
+sc  <- fx$sc
+m   <- lm(revenue ~ ., data = X)
+cf  <- coef(m)
+ci  <- confint(m)
+
+half_life <- ifelse(theta > 0, log(.5) / log(theta), 0)
+hyper <- tibble(ch = lab[channels], th = num(theta, .1), half = num(half_life, .1), kk = num(k, .1))
+kable(hyper, col.names = c("Канал", "Згасання θ", "Період напіврозпаду, тижнів", "Насичення k"), align = "lrrr")
+```
+
+**Період напіврозпаду** — кількість тижнів, після яких зникає половина ефекту реклами.
+
+## 3.3 Якість і перевірка
+
+```{r fit, fig.height = 3.8}
+mape <- function(a, p) mean(abs((a - p) / a))
+
+# out-of-time validation: fit on all but the last 26 weeks, predict the last 26 weeks
+train   <- seq_len(n) <= n - 26
+m_tr    <- lm(revenue ~ ., data = X[train, ])
+pred_te <- predict(m_tr, newdata = X[!train, ])
+
+fit_stats <- tibble(
+  metric = c("R² (усі дані)", "Скоригований R²", "MAPE на навчальних даних", "MAPE на відкладених даних (останні 26 тижнів)"),
+  value  = c(num(summary(m)$r.squared, .001), num(summary(m)$adj.r.squared, .001),
+             pct(mape(X$revenue, fitted(m)), .1),
+             pct(mape(X$revenue[!train], pred_te), .1))
+)
+kable(fit_stats, col.names = c("Метрика", "Значення"), align = "lr")
+
+nm <- c(a = "Факт", m = "Модель", h = "Прогноз на відкладених даних")
+tibble(DATE = df$DATE, a = df$revenue, m = fitted(m),
+       h = ifelse(train, NA, c(rep(NA, sum(train)), pred_te))) %>%
+  pivot_longer(-DATE) %>%
+  mutate(name = factor(nm[name], levels = nm)) %>%
+  ggplot(aes(DATE, value, colour = name, linetype = name)) +
+  geom_line(linewidth = .7, na.rm = TRUE) +
+  annotate("rect", xmin = df$DATE[sum(train) + 1], xmax = max(df$DATE), ymin = -Inf, ymax = Inf,
+           alpha = .06, fill = "#e76f51") +
+  scale_colour_manual(values = setNames(c("#1f3a5f", "#2a9d8f", "#e76f51"), nm), name = NULL) +
+  scale_linetype_manual(values = setNames(c("solid", "solid", "22"), nm), name = NULL) +
+  scale_y_continuous(labels = money) +
+  labs(title = "Факт і модель", subtitle = "Затінено: відкладений період, прогноз моделі, яка його не бачила", x = NULL, y = NULL)
+```
+
+## 3.4 Діагностика
+
+```{r diag, fig.height = 3.4}
+res <- resid(m)
+lb  <- Box.test(res, lag = 8, type = "Ljung-Box")
+Xm  <- X %>% select(-revenue)
+vif <- sapply(names(Xm), function(v)
+  1 / (1 - summary(lm(reformulate(setdiff(names(Xm), v), response = v), data = Xm))$r.squared))
+
+a <- acf(res, plot = FALSE, lag.max = 12)
+d1 <- ggplot(tibble(DATE = df$DATE, res = res), aes(DATE, res)) +
+  geom_hline(yintercept = 0, colour = "grey60") + geom_point(colour = "#1f3a5f", size = 1.2) +
+  scale_y_continuous(labels = money) + labs(title = "Залишки в часі", x = NULL, y = NULL)
+d2 <- ggplot(tibble(lag = a$lag[-1], acf = a$acf[-1]), aes(lag, acf)) +
+  geom_hline(yintercept = c(-1, 1) * 1.96 / sqrt(n), linetype = 2, colour = "#e76f51") +
+  geom_col(width = .5, fill = "#2a9d8f") +
+  scale_y_continuous(labels = function(x) num(x)) +
+  labs(title = "Автокореляція залишків", x = "лаг, тижнів", y = NULL)
+d1 + d2
+
+vif_names <- recode(names(vif), !!!lab, trend = "тренд", competitor = "Продажі конкурентів", newsletter = "Розсилка")
+kable(tibble(v = vif_names, vif = vif) %>% arrange(desc(vif)) %>% mutate(vif = num(vif, .1)),
+      col.names = c("Змінна", "VIF"), align = "lr")
+```
+
+* **Тест Льюнга–Бокса** на автокореляцію залишків (лаг 8): p = `r safe(num(lb$p.value, .001))`. `r safe(if (lb$p.value > .05) "Залишки поводяться як шум, отже модель врахувала часову структуру." else "Частина автокореляції лишилася, тож стандартні похибки можуть бути трохи заниженими. Це типове обмеження тижневої MMM.")`
+* **VIF (мультиколінеарність)**: серед медіаканалів найбільше значення — `r safe(num(max(vif[channels]), .1))`, у каналу `r safe(lab[names(which.max(vif[channels]))])`. `r safe(if (max(vif[channels]) < 10) "Усі значення для медіа нижчі за 10, тож ефекти каналів можна розділити." else "Значення понад 10 означають, що ефекти деяких каналів важко розділити.")` Найбільший VIF загалом — у змінної `r safe(recode(names(which.max(vif)), !!!lab, competitor = "продажі конкурентів"))` (`r safe(num(max(vif), .1))`). Це контрольна змінна, яка рухається разом із трендом, тому вона не спотворює оцінки реклами.
+
+# 4. Результати
+
+## 4.1 Декомпозиція виручки
+
+```{r decomp, fig.height = 4.4}
+contrib <- sapply(channels, function(ch) cf[ch] * X[[ch]])
+colnames(contrib) <- channels
+media_total <- colSums(contrib)
+base_total  <- sum(fitted(m)) - sum(media_total)
+
+decomp <- tibble(DATE = df$DATE, base = fitted(m) - rowSums(contrib)) %>%
+  bind_cols(as_tibble(contrib)) %>%
+  pivot_longer(-DATE) %>%
+  mutate(name = factor(c(lab, base = base_lab)[name], levels = c(base_lab, rev(lab))))
+
+ggplot(decomp, aes(DATE, value, fill = name)) +
+  geom_area() +
+  scale_fill_manual(values = pal, name = NULL) +
+  scale_y_continuous(labels = money) +
+  labs(title = "Звідки береться тижнева виручка", subtitle = "База = бренд, тренд, сезонність, конкуренти, події та розсилка", x = NULL, y = NULL)
+```
+
+Реклама дає **`r safe(pct(sum(media_total) / sum(fitted(m)), .1))`** модельованої виручки. Решта — базовий попит.
+
+## 4.2 ROI з довірчими інтервалами
+
+```{r roi, fig.height = 3.8}
+roi_tbl <- tibble(
+  ch       = channels,
+  Channel  = factor(lab[channels], levels = lab),
+  spend    = spend_tot,
+  revenue  = media_total,
+  roi      = media_total / spend_tot,
+  roi_lo   = roi * ci[channels, 1] / cf[channels],
+  roi_hi   = roi * ci[channels, 2] / cf[channels],
+  spend_sh = spend_tot / sum(spend_tot),
+  effect_sh = media_total / sum(media_total)
+)
+
+r1 <- ggplot(roi_tbl, aes(roi, fct_rev(Channel), colour = Channel)) +
+  geom_vline(xintercept = 1, linetype = 2, colour = "grey50") +
+  geom_errorbarh(aes(xmin = roi_lo, xmax = roi_hi), height = .25, linewidth = .8) +
+  geom_point(size = 3) +
+  scale_colour_manual(values = pal, guide = "none") +
+  scale_x_continuous(labels = function(x) num(x)) +
+  labs(title = "ROI: виручка на 1 одиницю витрат", subtitle = "95% CI з коефіцієнтів регресії; пунктир = точка беззбитковості", x = NULL, y = NULL)
+
+sh <- c(s = "Частка витрат", e = "Частка ефекту")
+r2 <- roi_tbl %>%
+  select(Channel, s = spend_sh, e = effect_sh) %>%
+  pivot_longer(-Channel) %>%
+  mutate(name = factor(sh[name], levels = sh)) %>%
+  ggplot(aes(value, fct_rev(Channel), fill = name)) +
+  geom_col(position = position_dodge(.7), width = .65) +
+  scale_fill_manual(values = setNames(c("#c9ced8", "#2a9d8f"), sh), name = NULL) +
+  scale_x_continuous(labels = function(x) pct(x)) +
+  labs(title = "Частка витрат і частка ефекту", x = NULL, y = NULL)
+
+r1 + r2
+
+roi_tbl %>%
+  transmute(Channel, money(spend), money(revenue), num(roi, .01),
+            paste0("[", num(roi_lo, .01), "; ", num(roi_hi, .01), "]")) %>%
+  kable(col.names = c("Канал", "Витрати", "Додаткова виручка", "ROI", "95% CI"), align = "lrrrr")
+```
+
+## 4.3 Криві відгуку та маржинальний ROI
+
+Середній ROI показує, що канал заробив досі. Для наступного євро важливіший **маржинальний ROI** на поточному рівні витрат — нахил кривої відгуку.
+
+```{r curves, fig.height = 5}
+resp  <- function(ch, s) unname(cf[ch]) * (1 - exp(-(s / (1 - theta[ch])) / sc[ch]))
+mresp <- function(ch, s) unname(cf[ch]) * exp(-(s / (1 - theta[ch])) / sc[ch]) / ((1 - theta[ch]) * sc[ch])
+
+cur <- colMeans(df[channels])     # average weekly spend
+curves <- map_dfr(channels, function(ch) {
+  s <- seq(0, 2.5 * cur[ch], length.out = 200)
+  tibble(Channel = lab[ch], spend = s, revenue = resp(ch, s))
+}) %>% mutate(Channel = factor(Channel, levels = lab))
+points <- tibble(Channel = factor(lab[channels], levels = lab), spend = cur,
+                 revenue = map2_dbl(channels, cur, resp))
+
+ggplot(curves, aes(spend, revenue, colour = Channel)) +
+  geom_line(linewidth = 1) +
+  geom_point(data = points, size = 3) +
+  facet_wrap(~ Channel, scales = "free", nrow = 2) +
+  scale_colour_manual(values = pal, guide = "none") +
+  scale_x_continuous(labels = money) + scale_y_continuous(labels = money) +
+  labs(title = "Тижневі криві відгуку (стаціонарний стан)", subtitle = "Точка = поточні середні тижневі витрати",
+       x = "тижневі витрати", y = "додаткова тижнева виручка")
+
+mroi <- vapply(channels, function(ch) unname(mresp(ch, cur[ch])), numeric(1))
+kable(tibble(lab[channels], money(cur), num(mroi, .01),
+             ifelse(mroi > 1.5 * median(mroi), "збільшувати", ifelse(mroi < .5 * median(mroi), "скорочувати першим", "тримати"))),
+      col.names = c("Канал", "Середні витрати за тиждень", "Маржинальний ROI", "Рекомендація"), align = "lrrl")
+```
+
+На маржі всі канали ще повертають більше 1 одиниці виручки на одиницю витрат. Але це виручка, а не прибуток. Після валової маржі канал із маржинальним ROI близько 1, як тут зовнішня реклама, найімовірніше втрачає гроші на останніх євро. «Збільшувати / тримати / скорочувати першим» порівнює кожен канал із медіанним маржинальним ROI.
+
+## 4.4 Перерозподіл бюджету
+
+Залишаємо **той самий загальний тижневий бюджет** і дозволяємо кожному каналу змінюватися від 50% до 150% поточного рівня. Жадібний алгоритм крок за кроком додає гроші каналу з найбільшою маржинальною віддачею.
+
+```{r optim, fig.height = 3.4}
+B <- sum(cur); lo <- .5 * cur; hi <- 1.5 * cur
+alloc <- lo; step <- B / 2000
+while (sum(alloc) + step <= B + 1e-9) {
+  mr <- vapply(channels, function(ch) if (alloc[ch] + step <= hi[ch]) unname(mresp(ch, alloc[ch] + step / 2)) else -Inf, numeric(1))
+  if (all(is.infinite(mr))) break
+  w <- channels[which.max(mr)]; alloc[w] <- alloc[w] + step
+}
+rev_cur <- sum(vapply(channels, function(ch) unname(resp(ch, cur[ch])), numeric(1)))
+rev_opt <- sum(vapply(channels, function(ch) unname(resp(ch, alloc[ch])), numeric(1)))
+uplift  <- rev_opt / rev_cur - 1
+
+opt_tbl <- tibble(Channel = factor(lab[channels], levels = lab), Current = cur, Optimised = alloc) %>%
+  mutate(Change = Optimised / Current - 1)
+
+ggplot(opt_tbl, aes(Change, fct_rev(Channel), fill = Change > 0)) +
+  geom_col(width = .6, show.legend = FALSE) +
+  geom_text(aes(label = pct(Change, 1), hjust = ifelse(Change > 0, -.15, 1.15)), size = 3.5) +
+  geom_vline(xintercept = 0, colour = "grey50") +
+  scale_fill_manual(values = c(`TRUE` = "#2a9d8f", `FALSE` = "#e76f51")) +
+  scale_x_continuous(labels = function(x) pct(x), limits = c(-.65, .65)) +
+  labs(title = "Рекомендована зміна тижневого бюджету", subtitle = "Той самий загальний бюджет, кожен канал 50–150% від поточного", x = NULL, y = NULL)
+
+opt_tbl %>% transmute(Channel, money(Current), money(Optimised), pct(Change, 1)) %>%
+  kable(col.names = c("Канал", "Зараз", "Оптимально", "Зміна"), align = "lrrr")
+```
+
+За ті самі гроші прогнозна виручка від реклами зростає на **`r safe(pct(uplift, .1))`**. Це приблизно **`r safe(money((rev_opt - rev_cur) * 52))` на рік**.
+
+# 5. Висновки
+
+```{r concl, echo = FALSE, results = "hide"}
+o <- roi_tbl %>% arrange(desc(roi))
+best_ch  <- as.character(o$Channel[1]); worst_ch <- as.character(o$Channel[nrow(o)])
+grow  <- as.character(opt_tbl$Channel[opt_tbl$Change > .05])
+cut   <- as.character(opt_tbl$Channel[opt_tbl$Change < -.05])
+unsure <- as.character(roi_tbl$Channel[roi_tbl$roi_lo < 1 & roi_tbl$roi_hi > 1])
+```
+
+1. **Реклама дає `r safe(pct(sum(media_total) / sum(fitted(m)), 1))` виручки**, решта — базовий попит. Модель пояснює `r safe(pct(summary(m)$r.squared, 1))` тижневих коливань. На 26 тижнях, яких вона не бачила, вона помиляється в середньому на `r safe(pct(mape(X$revenue[!train], pred_te), .1))` (MAPE), тож вона достатньо надійна для планування.
+2. **Найкраща віддача — `r safe(best_ch)`** (ROI `r safe(num(o$roi[1], .01))`). **Найслабший канал — `r safe(worst_ch)`** (ROI `r safe(num(o$roi[nrow(o)], .01))`). `r safe(if (length(unsure)) paste0("Для каналів ", paste(unsure, collapse = and_), " 95% інтервал перетинає точку беззбитковості, тож віддача статистично не доведена. Збільшувати бюджет там варто поступово й перевіряти гео- або lift-тестом.") else "Усі канали окупаються з 95% упевненістю.")`
+3. **Перерозподіл:** `r safe(paste0(if (length(grow)) paste0("збільшити ", paste(grow, collapse = ", ")) else "залишити поточний розподіл", if (length(cut)) paste0(", зменшити ", paste(cut, collapse = ", ")) else ""))`. Той самий бюджет — приблизно **+`r safe(pct(uplift, .1))`** виручки від реклами.
+4. **Відкладений ефект:** `r safe(paste(lab[channels][theta >= .5], collapse = and_))` продовжують працювати після тижня витрат (період напіврозпаду близько тижня і більше). В інших каналів ефект майже повністю в тому ж тижні. У звітності кожен канал варто оцінювати за його власним вікном ефекту, а не лише за тим самим тижнем.
+
+**Обмеження та наступні кроки**
+
+* MMM показує кореляційні, а не експериментальні оцінки. Їх варто калібрувати експериментами там, де це можливо: гео-тестами для ТБ і lift-дослідженнями для Facebook.
+* Гіперпараметри підібрано на тих самих даних. Повне рішення — байєсівська MMM (Robyn, PyMC-Marketing, Meridian) з апріорними розподілами та невизначеністю для кожного параметра.
+* Оптимізатор бюджету використовує стаціонарні криві та межі ±50%. Великі зсуви виходять за межі спостережених даних, і їх варто перевіряти поступово.
+
+*Дані: демо-датасет Robyn (Meta Open Source, змодельовані дані). Код: R, tidyverse, ggplot2.*

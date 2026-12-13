@@ -1,0 +1,412 @@
+---
+title: "Marketing Mix Modeling: ¿qué canales generan realmente los ingresos?"
+subtitle: "Ingresos semanales frente a la inversión en TV, exterior, prensa, Facebook y búsqueda de pago · R"
+author: "Mykhailo Revunov · revunov-data.github.io"
+date: "Diciembre de 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: hide
+    theme: flatly
+    df_print: kable
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, error = TRUE,
+                      fig.width = 9, fig.height = 4.2, dpi = 110, fig.align = "center")
+library(tidyverse)
+library(scales)
+library(patchwork)
+library(knitr)
+library(Robyn)   # only used for its public demo dataset
+
+theme_set(theme_minimal(base_size = 11) +
+          theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"),
+                legend.position = "bottom"))
+
+channels <- c("tv_S", "ooh_S", "print_S", "facebook_S", "search_S")
+lab <- c(tv_S = "TV", ooh_S = "Exterior", print_S = "Prensa", facebook_S = "Facebook", search_S = "Búsqueda de pago")
+base_lab <- "Base"
+pal <- setNames(c("#1f3a5f", "#e9c46a", "#8d99ae", "#2a9d8f", "#e76f51", "#d9dee7"), c(lab, base_lab))
+
+# number formats for this language
+bm <- "."; dm <- ","
+num   <- function(x, accuracy = NULL) number(x, accuracy, big.mark = bm, decimal.mark = dm)
+pct   <- function(x, accuracy = NULL) percent(x, accuracy, big.mark = bm, decimal.mark = dm)
+money <- label_dollar(scale_cut = cut_short_scale(), big.mark = bm, decimal.mark = dm)
+and_  <- " y "
+# safe inline values: show "?" instead of stopping the whole report
+safe <- function(x) tryCatch(x, error = function(e) "?")
+```
+
+# 1. Pregunta de negocio
+
+Una empresa invierte cada semana en cinco canales de medios. El director de marketing quiere saber:
+
+1. **¿Cuántos ingresos aporta realmente cada canal?** Los ingresos también vienen de la propia marca, la estacionalidad, la competencia y los eventos, así que hay que separar el efecto de los medios de todo lo demás.
+2. **¿Cuál es el retorno de cada euro (ROI) y qué seguridad tenemos?**
+3. **¿Cómo repartir el mismo presupuesto para ganar más?**
+
+Aquí es imposible un test A/B aleatorizado: la TV y las vallas no se pueden mostrar a una mitad aleatoria del país. La respuesta estándar es un **Marketing Mix Model (MMM)**: una regresión de los ingresos sobre la inversión en medios y variables de control, con dos transformaciones propias del marketing:
+
+* **Adstock (efecto arrastre).** Un anuncio visto esta semana sigue funcionando la siguiente. La inversión se convierte en una «memoria» que decae: `adstock[t] = spend[t] + θ · adstock[t-1]`.
+* **Saturación (rendimientos decrecientes).** Cada euro adicional aporta menos que el anterior: `effect = 1 − exp(−adstock / scale)`.
+
+**Datos:** el dataset de demostración de código abierto *Robyn* de Meta, 208 semanas de ingresos, inversión en medios y variables de control.
+
+```{r data}
+data("dt_simulated_weekly")
+df <- dt_simulated_weekly %>%
+  mutate(DATE = as.Date(DATE)) %>%
+  arrange(DATE)
+write_csv(df, "dt_simulated_weekly.csv")
+
+n <- nrow(df)
+spend_tot <- colSums(df[channels])
+glimpse(df)
+```
+
+El periodo es **`r safe(format(min(df$DATE), "%d.%m.%Y"))` – `r safe(format(max(df$DATE), "%d.%m.%Y"))`** (`r safe(n)` semanas). Los ingresos totales son **`r safe(money(sum(df$revenue)))`**, y la inversión total en medios es **`r safe(money(sum(spend_tot)))`**.
+
+# 2. Análisis exploratorio
+
+```{r eda, fig.height = 6.5}
+p1 <- ggplot(df, aes(DATE, revenue)) +
+  geom_line(colour = "#1f3a5f", linewidth = .7) +
+  scale_y_continuous(labels = money) +
+  labs(title = "Ingresos semanales", x = NULL, y = NULL)
+
+p2 <- df %>%
+  select(DATE, all_of(channels)) %>%
+  pivot_longer(-DATE, names_to = "ch", values_to = "spend") %>%
+  mutate(ch = factor(lab[ch], levels = lab)) %>%
+  ggplot(aes(DATE, spend, fill = ch)) +
+  geom_area(alpha = .9) +
+  scale_fill_manual(values = pal, name = NULL) +
+  scale_y_continuous(labels = money) +
+  labs(title = "Inversión semanal en medios por canal", x = NULL, y = NULL)
+
+p1 / p2
+```
+
+```{r eda2, fig.height = 3.6}
+share <- tibble(channel = factor(lab[channels], levels = lab), spend = spend_tot) %>%
+  mutate(share = spend / sum(spend))
+
+cors <- df %>% select(revenue, all_of(channels), competitor_sales_B, newsletter) %>% cor()
+cor_tbl <- tibble(variable = colnames(cors)[-1], r = cors["revenue", -1]) %>%
+  mutate(variable = recode(variable, !!!lab, competitor_sales_B = "Ventas de la competencia", newsletter = "Newsletter"),
+         variable = fct_reorder(variable, r))
+
+q1 <- ggplot(share, aes(share, fct_rev(channel), fill = channel)) +
+  geom_col(width = .65, show.legend = FALSE) +
+  geom_text(aes(label = pct(share, 1)), hjust = -.15, size = 3.4) +
+  scale_fill_manual(values = pal) +
+  scale_x_continuous(labels = function(x) pct(x), expand = expansion(c(0, .15))) +
+  labs(title = "Reparto del presupuesto de medios", x = NULL, y = NULL)
+
+q2 <- ggplot(cor_tbl, aes(r, variable)) +
+  geom_col(fill = "#2a9d8f", width = .65) +
+  geom_text(aes(label = num(r, .01)), hjust = ifelse(cor_tbl$r > 0, -.15, 1.15), size = 3.4) +
+  scale_x_continuous(limits = c(min(0, min(cor_tbl$r)) - .1, 1.05), labels = function(x) num(x)) +
+  labs(title = "Correlación con los ingresos", x = NULL, y = NULL)
+
+q1 + q2
+```
+
+Las correlaciones simples son una primera mirada, no una respuesta. La inversión suele subir en las mismas semanas que la demanda (Navidad, campañas), así que un canal puede correlacionar con los ingresos sin causarlos. El modelo de abajo controla la tendencia, la estacionalidad, la competencia y los eventos.
+
+# 3. Modelo
+
+## 3.1 Variables
+
+```{r features}
+doy <- as.numeric(format(df$DATE, "%j"))
+base_df <- tibble(
+  revenue    = df$revenue,
+  trend      = seq_len(n),
+  sin1       = sin(2 * pi * doy / 365.25), cos1 = cos(2 * pi * doy / 365.25),
+  sin2       = sin(4 * pi * doy / 365.25), cos2 = cos(4 * pi * doy / 365.25),
+  competitor = df$competitor_sales_B,
+  event1     = as.integer(df$events == "event1"),
+  event2     = as.integer(df$events == "event2"),
+  newsletter = df$newsletter
+)
+
+adstock <- function(x, theta) as.numeric(stats::filter(x, theta, method = "recursive"))
+
+# media columns: adstock -> saturation; scale = k * mean of non-zero adstocked spend
+make_X <- function(theta, k) {
+  X <- base_df
+  sc <- setNames(numeric(length(channels)), channels)
+  for (ch in channels) {
+    a <- adstock(df[[ch]], theta[ch])
+    sc[ch] <- k[ch] * mean(a[a > 0])
+    X[[ch]] <- 1 - exp(-a / sc[ch])
+  }
+  list(X = X, sc = sc)
+}
+```
+
+Controles: tendencia lineal, estacionalidad anual (dos pares de términos de Fourier), ventas de la competencia, dos variables ficticias de eventos y la newsletter.
+
+## 3.2 Elección de adstock y saturación
+
+Cada canal tiene dos hiperparámetros: el decaimiento **θ** y la escala de saturación **k**. Los busco por descenso por coordenadas minimizando el AIC. La restricción es que todos los coeficientes de medios sean positivos, porque la publicidad no puede destruir ingresos. Los medios tradicionales (TV, exterior, prensa) admiten un arrastre más largo que los digitales.
+
+```{r tuning}
+grid_theta <- list(tv_S = seq(0, .8, .1), ooh_S = seq(0, .8, .1), print_S = seq(0, .8, .1),
+                   facebook_S = seq(0, .5, .1), search_S = seq(0, .5, .1))
+grid_k <- c(.5, 1, 2, 4)
+
+score <- function(theta, k) {
+  m <- lm(revenue ~ ., data = make_X(theta, k)$X)
+  b <- coef(m)[channels]
+  if (anyNA(b) || any(b <= 0)) return(Inf)
+  AIC(m)
+}
+
+theta <- c(tv_S = .3, ooh_S = .3, print_S = .3, facebook_S = .1, search_S = .1)
+k     <- setNames(rep(1, 5), channels)
+best  <- score(theta, k)
+for (round in 1:3) {
+  for (ch in channels) {
+    for (th in grid_theta[[ch]]) for (kk in grid_k) {
+      t2 <- theta; t2[ch] <- th
+      k2 <- k;     k2[ch] <- kk
+      s <- score(t2, k2)
+      if (s < best) { best <- s; theta <- t2; k <- k2 }
+    }
+  }
+}
+
+fx  <- make_X(theta, k)
+X   <- fx$X
+sc  <- fx$sc
+m   <- lm(revenue ~ ., data = X)
+cf  <- coef(m)
+ci  <- confint(m)
+
+half_life <- ifelse(theta > 0, log(.5) / log(theta), 0)
+hyper <- tibble(ch = lab[channels], th = num(theta, .1), half = num(half_life, .1), kk = num(k, .1))
+kable(hyper, col.names = c("Canal", "Decaimiento θ", "Vida media, semanas", "Saturación k"), align = "lrrr")
+```
+
+La **vida media** es el número de semanas tras las cuales desaparece la mitad del efecto de un anuncio.
+
+## 3.3 Ajuste y validación
+
+```{r fit, fig.height = 3.8}
+mape <- function(a, p) mean(abs((a - p) / a))
+
+# out-of-time validation: fit on all but the last 26 weeks, predict the last 26 weeks
+train   <- seq_len(n) <= n - 26
+m_tr    <- lm(revenue ~ ., data = X[train, ])
+pred_te <- predict(m_tr, newdata = X[!train, ])
+
+fit_stats <- tibble(
+  metric = c("R² (todos los datos)", "R² ajustado", "MAPE dentro de la muestra", "MAPE en datos reservados (últimas 26 semanas)"),
+  value  = c(num(summary(m)$r.squared, .001), num(summary(m)$adj.r.squared, .001),
+             pct(mape(X$revenue, fitted(m)), .1),
+             pct(mape(X$revenue[!train], pred_te), .1))
+)
+kable(fit_stats, col.names = c("Métrica", "Valor"), align = "lr")
+
+nm <- c(a = "Real", m = "Modelo", h = "Predicción en datos reservados")
+tibble(DATE = df$DATE, a = df$revenue, m = fitted(m),
+       h = ifelse(train, NA, c(rep(NA, sum(train)), pred_te))) %>%
+  pivot_longer(-DATE) %>%
+  mutate(name = factor(nm[name], levels = nm)) %>%
+  ggplot(aes(DATE, value, colour = name, linetype = name)) +
+  geom_line(linewidth = .7, na.rm = TRUE) +
+  annotate("rect", xmin = df$DATE[sum(train) + 1], xmax = max(df$DATE), ymin = -Inf, ymax = Inf,
+           alpha = .06, fill = "#e76f51") +
+  scale_colour_manual(values = setNames(c("#1f3a5f", "#2a9d8f", "#e76f51"), nm), name = NULL) +
+  scale_linetype_manual(values = setNames(c("solid", "solid", "22"), nm), name = NULL) +
+  scale_y_continuous(labels = money) +
+  labs(title = "Real frente al modelo", subtitle = "Sombreado: periodo reservado, predicho por un modelo que nunca lo vio", x = NULL, y = NULL)
+```
+
+## 3.4 Diagnóstico
+
+```{r diag, fig.height = 3.4}
+res <- resid(m)
+lb  <- Box.test(res, lag = 8, type = "Ljung-Box")
+Xm  <- X %>% select(-revenue)
+vif <- sapply(names(Xm), function(v)
+  1 / (1 - summary(lm(reformulate(setdiff(names(Xm), v), response = v), data = Xm))$r.squared))
+
+a <- acf(res, plot = FALSE, lag.max = 12)
+d1 <- ggplot(tibble(DATE = df$DATE, res = res), aes(DATE, res)) +
+  geom_hline(yintercept = 0, colour = "grey60") + geom_point(colour = "#1f3a5f", size = 1.2) +
+  scale_y_continuous(labels = money) + labs(title = "Residuos en el tiempo", x = NULL, y = NULL)
+d2 <- ggplot(tibble(lag = a$lag[-1], acf = a$acf[-1]), aes(lag, acf)) +
+  geom_hline(yintercept = c(-1, 1) * 1.96 / sqrt(n), linetype = 2, colour = "#e76f51") +
+  geom_col(width = .5, fill = "#2a9d8f") +
+  scale_y_continuous(labels = function(x) num(x)) +
+  labs(title = "Autocorrelación de los residuos", x = "retardo, semanas", y = NULL)
+d1 + d2
+
+vif_names <- recode(names(vif), !!!lab, trend = "tendencia", competitor = "Ventas de la competencia", newsletter = "Newsletter")
+kable(tibble(v = vif_names, vif = vif) %>% arrange(desc(vif)) %>% mutate(vif = num(vif, .1)),
+      col.names = c("Variable", "VIF"), align = "lr")
+```
+
+* **Test de Ljung-Box** de autocorrelación de los residuos (retardo 8): p = `r safe(num(lb$p.value, .001))`. `r safe(if (lb$p.value > .05) "Los residuos se comportan como ruido, así que el modelo captura la estructura temporal." else "Queda algo de autocorrelación, así que los errores estándar pueden ser algo optimistas. Es una limitación típica del MMM semanal.")`
+* **VIF (multicolinealidad)**: entre los canales de medios, el valor más alto es `r safe(num(max(vif[channels]), .1))`, para `r safe(lab[names(which.max(vif[channels]))])`. `r safe(if (max(vif[channels]) < 10) "Todos los valores de medios están por debajo de 10, así que los efectos de los canales se pueden separar." else "Los valores por encima de 10 indican que algunos efectos de canal son difíciles de separar.")` El VIF más alto en total es el de `r safe(recode(names(which.max(vif)), !!!lab, competitor = "ventas de la competencia"))` (`r safe(num(max(vif), .1))`). Es una variable de control que se mueve con la tendencia, así que no distorsiona las estimaciones de medios.
+
+# 4. Resultados
+
+## 4.1 Descomposición de los ingresos
+
+```{r decomp, fig.height = 4.4}
+contrib <- sapply(channels, function(ch) cf[ch] * X[[ch]])
+colnames(contrib) <- channels
+media_total <- colSums(contrib)
+base_total  <- sum(fitted(m)) - sum(media_total)
+
+decomp <- tibble(DATE = df$DATE, base = fitted(m) - rowSums(contrib)) %>%
+  bind_cols(as_tibble(contrib)) %>%
+  pivot_longer(-DATE) %>%
+  mutate(name = factor(c(lab, base = base_lab)[name], levels = c(base_lab, rev(lab))))
+
+ggplot(decomp, aes(DATE, value, fill = name)) +
+  geom_area() +
+  scale_fill_manual(values = pal, name = NULL) +
+  scale_y_continuous(labels = money) +
+  labs(title = "De dónde vienen los ingresos semanales", subtitle = "Base = marca, tendencia, estacionalidad, competencia, eventos y newsletter", x = NULL, y = NULL)
+```
+
+Los medios generan el **`r safe(pct(sum(media_total) / sum(fitted(m)), .1))`** de los ingresos modelados. El resto es demanda base.
+
+## 4.2 ROI con intervalos de confianza
+
+```{r roi, fig.height = 3.8}
+roi_tbl <- tibble(
+  ch       = channels,
+  Channel  = factor(lab[channels], levels = lab),
+  spend    = spend_tot,
+  revenue  = media_total,
+  roi      = media_total / spend_tot,
+  roi_lo   = roi * ci[channels, 1] / cf[channels],
+  roi_hi   = roi * ci[channels, 2] / cf[channels],
+  spend_sh = spend_tot / sum(spend_tot),
+  effect_sh = media_total / sum(media_total)
+)
+
+r1 <- ggplot(roi_tbl, aes(roi, fct_rev(Channel), colour = Channel)) +
+  geom_vline(xintercept = 1, linetype = 2, colour = "grey50") +
+  geom_errorbarh(aes(xmin = roi_lo, xmax = roi_hi), height = .25, linewidth = .8) +
+  geom_point(size = 3) +
+  scale_colour_manual(values = pal, guide = "none") +
+  scale_x_continuous(labels = function(x) num(x)) +
+  labs(title = "ROI: ingresos por cada unidad invertida", subtitle = "IC del 95% a partir de los coeficientes; discontinua = punto de equilibrio", x = NULL, y = NULL)
+
+sh <- c(s = "Cuota de inversión", e = "Cuota del efecto")
+r2 <- roi_tbl %>%
+  select(Channel, s = spend_sh, e = effect_sh) %>%
+  pivot_longer(-Channel) %>%
+  mutate(name = factor(sh[name], levels = sh)) %>%
+  ggplot(aes(value, fct_rev(Channel), fill = name)) +
+  geom_col(position = position_dodge(.7), width = .65) +
+  scale_fill_manual(values = setNames(c("#c9ced8", "#2a9d8f"), sh), name = NULL) +
+  scale_x_continuous(labels = function(x) pct(x)) +
+  labs(title = "Cuota de inversión frente a cuota del efecto", x = NULL, y = NULL)
+
+r1 + r2
+
+roi_tbl %>%
+  transmute(Channel, money(spend), money(revenue), num(roi, .01),
+            paste0("[", num(roi_lo, .01), "; ", num(roi_hi, .01), "]")) %>%
+  kable(col.names = c("Canal", "Inversión", "Ingresos incrementales", "ROI", "IC del 95%"), align = "lrrrr")
+```
+
+## 4.3 Curvas de respuesta y ROI marginal
+
+El ROI medio muestra lo que un canal ha generado hasta ahora. Para el siguiente euro importa más el **ROI marginal** al nivel actual de inversión: es la pendiente de la curva de respuesta.
+
+```{r curves, fig.height = 5}
+resp  <- function(ch, s) unname(cf[ch]) * (1 - exp(-(s / (1 - theta[ch])) / sc[ch]))
+mresp <- function(ch, s) unname(cf[ch]) * exp(-(s / (1 - theta[ch])) / sc[ch]) / ((1 - theta[ch]) * sc[ch])
+
+cur <- colMeans(df[channels])     # average weekly spend
+curves <- map_dfr(channels, function(ch) {
+  s <- seq(0, 2.5 * cur[ch], length.out = 200)
+  tibble(Channel = lab[ch], spend = s, revenue = resp(ch, s))
+}) %>% mutate(Channel = factor(Channel, levels = lab))
+points <- tibble(Channel = factor(lab[channels], levels = lab), spend = cur,
+                 revenue = map2_dbl(channels, cur, resp))
+
+ggplot(curves, aes(spend, revenue, colour = Channel)) +
+  geom_line(linewidth = 1) +
+  geom_point(data = points, size = 3) +
+  facet_wrap(~ Channel, scales = "free", nrow = 2) +
+  scale_colour_manual(values = pal, guide = "none") +
+  scale_x_continuous(labels = money) + scale_y_continuous(labels = money) +
+  labs(title = "Curvas de respuesta semanales (estado estacionario)", subtitle = "Punto = inversión semanal media actual",
+       x = "inversión semanal", y = "ingresos incrementales semanales")
+
+mroi <- vapply(channels, function(ch) unname(mresp(ch, cur[ch])), numeric(1))
+kable(tibble(lab[channels], money(cur), num(mroi, .01),
+             ifelse(mroi > 1.5 * median(mroi), "aumentar", ifelse(mroi < .5 * median(mroi), "recortar primero", "mantener"))),
+      col.names = c("Canal", "Inversión semanal media", "ROI marginal", "Recomendación"), align = "lrrl")
+```
+
+En el margen, todos los canales siguen devolviendo más de 1 en ingresos por unidad invertida. Pero son ingresos, no beneficio. Tras el margen bruto, un canal con un ROI marginal cercano a 1, como aquí el exterior, probablemente pierde dinero en sus últimos euros. «Aumentar / mantener / recortar primero» compara cada canal con la mediana del ROI marginal.
+
+## 4.4 Reasignación del presupuesto
+
+Se mantiene **el mismo presupuesto semanal total** y cada canal puede moverse entre el 50% y el 150% de su nivel actual. Un algoritmo voraz añade dinero paso a paso al canal con mayor retorno marginal.
+
+```{r optim, fig.height = 3.4}
+B <- sum(cur); lo <- .5 * cur; hi <- 1.5 * cur
+alloc <- lo; step <- B / 2000
+while (sum(alloc) + step <= B + 1e-9) {
+  mr <- vapply(channels, function(ch) if (alloc[ch] + step <= hi[ch]) unname(mresp(ch, alloc[ch] + step / 2)) else -Inf, numeric(1))
+  if (all(is.infinite(mr))) break
+  w <- channels[which.max(mr)]; alloc[w] <- alloc[w] + step
+}
+rev_cur <- sum(vapply(channels, function(ch) unname(resp(ch, cur[ch])), numeric(1)))
+rev_opt <- sum(vapply(channels, function(ch) unname(resp(ch, alloc[ch])), numeric(1)))
+uplift  <- rev_opt / rev_cur - 1
+
+opt_tbl <- tibble(Channel = factor(lab[channels], levels = lab), Current = cur, Optimised = alloc) %>%
+  mutate(Change = Optimised / Current - 1)
+
+ggplot(opt_tbl, aes(Change, fct_rev(Channel), fill = Change > 0)) +
+  geom_col(width = .6, show.legend = FALSE) +
+  geom_text(aes(label = pct(Change, 1), hjust = ifelse(Change > 0, -.15, 1.15)), size = 3.5) +
+  geom_vline(xintercept = 0, colour = "grey50") +
+  scale_fill_manual(values = c(`TRUE` = "#2a9d8f", `FALSE` = "#e76f51")) +
+  scale_x_continuous(labels = function(x) pct(x), limits = c(-.65, .65)) +
+  labs(title = "Cambio recomendado del presupuesto semanal", subtitle = "Mismo presupuesto total, cada canal entre el 50% y el 150% del actual", x = NULL, y = NULL)
+
+opt_tbl %>% transmute(Channel, money(Current), money(Optimised), pct(Change, 1)) %>%
+  kable(col.names = c("Canal", "Actual", "Optimizado", "Cambio"), align = "lrrr")
+```
+
+Con el mismo dinero, los ingresos previstos atribuidos a medios crecen un **`r safe(pct(uplift, .1))`**. Son unos **`r safe(money((rev_opt - rev_cur) * 52))` al año**.
+
+# 5. Conclusiones
+
+```{r concl, echo = FALSE, results = "hide"}
+o <- roi_tbl %>% arrange(desc(roi))
+best_ch  <- as.character(o$Channel[1]); worst_ch <- as.character(o$Channel[nrow(o)])
+grow  <- as.character(opt_tbl$Channel[opt_tbl$Change > .05])
+cut   <- as.character(opt_tbl$Channel[opt_tbl$Change < -.05])
+unsure <- as.character(roi_tbl$Channel[roi_tbl$roi_lo < 1 & roi_tbl$roi_hi > 1])
+```
+
+1. **Los medios generan el `r safe(pct(sum(media_total) / sum(fitted(m)), 1))` de los ingresos**, y el resto es demanda base. El modelo explica el `r safe(pct(summary(m)$r.squared, 1))` de la variación semanal. En 26 semanas que nunca vio, se equivoca de media un `r safe(pct(mape(X$revenue[!train], pred_te), .1))` (MAPE), así que es suficientemente fiable para planificar.
+2. **El mejor retorno es el de `r safe(best_ch)`** (ROI `r safe(num(o$roi[1], .01))`). **El más débil es `r safe(worst_ch)`** (ROI `r safe(num(o$roi[nrow(o)], .01))`). `r safe(if (length(unsure)) paste0("Para ", paste(unsure, collapse = and_), " el intervalo del 95% cruza el punto de equilibrio, así que el retorno no está demostrado estadísticamente. Cualquier aumento de presupuesto ahí debe hacerse por etapas y comprobarse con un test geográfico o de lift.") else "Todos los canales se amortizan con un 95% de confianza.")`
+3. **Reasignación:** `r safe(paste0(if (length(grow)) paste0("aumentar ", paste(grow, collapse = ", ")) else "mantener el reparto actual", if (length(cut)) paste0(", reducir ", paste(cut, collapse = ", ")) else ""))`. Con el mismo presupuesto, unos **+`r safe(pct(uplift, .1))`** más de ingresos atribuidos a medios.
+4. **Efecto arrastre:** `r safe(paste(lab[channels][theta >= .5], collapse = and_))` siguen funcionando después de la semana de la inversión (vida media de una semana o más). En los demás canales el efecto se concentra casi por completo en la misma semana. Los informes deberían evaluar cada canal en su propia ventana de efecto, no solo en la misma semana.
+
+**Limitaciones y próximos pasos**
+
+* El MMM es correlacional. Sus estimaciones deben calibrarse con experimentos donde sea posible, por ejemplo tests geográficos para la TV y estudios de lift para Facebook.
+* Los hiperparámetros se eligieron con los mismos datos. Una solución completa usaría un MMM bayesiano (Robyn, PyMC-Marketing, Meridian) con distribuciones a priori e incertidumbre para cada parámetro.
+* El optimizador usa curvas de estado estacionario y límites de ±50%. Los cambios grandes salen del rango de los datos observados y deben probarse de forma gradual.
+
+*Datos: dataset de demostración Robyn (Meta Open Source, simulado). Código: R, tidyverse, ggplot2.*
