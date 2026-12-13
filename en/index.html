@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mykhailo Revunov — data analytics portfolio</title>
-<meta name="description" content="Projects in SQL, Power BI, Tableau, Excel, Google Sheets, Python and Google Analytics 4: BI dashboards, a financial model, business valuation, an A/B test and GA4 analysis in BigQuery. Everything opens in the browser.">
+<meta name="description" content="Projects in SQL, Power BI, Tableau, Excel, Google Sheets, Python, R and Google Analytics 4: BI dashboards, a financial model, business valuation, an A/B test and GA4 analysis in BigQuery. Everything opens in the browser.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23273352'/><rect x='8' y='16' width='4' height='9' fill='%23fff'/><rect x='14' y='11' width='4' height='14' fill='%23fff'/><rect x='20' y='7' width='4' height='18' fill='%23fff'/></svg>">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -55,8 +55,8 @@ footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
   <div class="top"><div style="font-weight:600;opacity:.85">Data Analytics Portfolio</div><nav class="langs"><a href="../ua/" class="" hreflang="uk">UA</a><a href="../ru/" class="" hreflang="ru">RU</a><a href="../en/" class="on" hreflang="en">EN</a><a href="../es/" class="" hreflang="es">ES</a></nav></div>
   <h1>Mykhailo Revunov</h1>
   <div class="role">Data Analyst | BI Analyst</div>
-  <p class="lead">Projects in SQL, Power BI, Tableau, Excel, Google Sheets, Python and Google Analytics 4: BI dashboards, a financial model, business valuation, an A/B test and GA4 analysis in BigQuery. Everything opens in the browser.</p>
-  <div class="contacts"><a href="mailto:mishasave@gmail.com">mishasave@gmail.com</a><span>Spain, remote</span><span>SQL · Power BI · Tableau · Excel · Google Sheets · Python · GA4 · BigQuery</span></div>
+  <p class="lead">Projects in SQL, Power BI, Tableau, Excel, Google Sheets, Python, R and Google Analytics 4: BI dashboards, a financial model, business valuation, an A/B test and GA4 analysis in BigQuery. Everything opens in the browser.</p>
+  <div class="contacts"><a href="mailto:mishasave@gmail.com">mishasave@gmail.com</a><span>Spain, remote</span><span>SQL · Power BI · Tableau · Excel · Google Sheets · Python · R · GA4 · BigQuery</span></div>
 </div></header>
 <main><div class="wrap"><h2 class="sec" style="margin-top:0">Power BI dashboards</h2><p class="secsub">6 interactive reports for business owners across different industries. Switch years, pages and filters.</p><div class="grid">
 <article class="card">
@@ -139,8 +139,10 @@ footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
 <span class="go"><a href="https://docs.google.com/spreadsheets/d/1Jft9GAc_Oczv96yj23qHhz7YUSceyMH0kN8L9JXGIkk/edit?usp=sharing" target="_blank" rel="noopener">Open Google Sheet ↗</a></span></div>
 </div><h2 class="sec">Business valuation in Tableau</h2><p class="secsub">Seven valuation methods brought to one weighted conclusion, with sensitivity tables on every key assumption.</p><div class="sgrid"><div class="scard" style="--c:#E97627"><span class="db">Tableau</span><h3>Levantia Properties — real-estate company valuation</h3><p>DCF (Gordon growth and exit cap rate, WACC build-up), NAV by income, sales-comparison and cost approaches, peer multiples EV/EBITDA and P/NAV, football field. Development project: NPV, IRR, profitability index, MOIC, payback, J-curve, NPV profile. 4 dashboards.</p>
 <span class="go"><a href="https://public.tableau.com/app/profile/mykhailo.saveliev6318/viz/LevantiaProperties-BusinessValuationEN/Summary" target="_blank" rel="noopener">Open in Tableau Public ↗</a></span></div>
-</div><h2 class="sec">Python, A/B tests and Google Analytics</h2><p class="secsub">Product analytics: statistics on real experiment data and raw GA4 events queried in BigQuery.</p><div class="sgrid"><div class="scard" style="--c:#3776AB"><span class="db">Python</span><h3>A/B test: Cookie Cats mobile game</h3><p>90,000 players, gate at level 30 vs 40. SRM check, z-test and chi-square, bootstrap, Bayesian probability, Mann-Whitney U, power and MDE. Result: 7-day retention −0.82 pp (p ≈ 0.002), so keep the gate at level 30.</p>
+</div><h2 class="sec">Python, R, A/B tests and Google Analytics</h2><p class="secsub">Statistics and product analytics on real experiment data, simulated marketing data and raw GA4 events in BigQuery.</p><div class="sgrid"><div class="scard" style="--c:#3776AB"><span class="db">Python</span><h3>A/B test: Cookie Cats mobile game</h3><p>90,000 players, gate at level 30 vs 40. SRM check, z-test and chi-square, bootstrap, Bayesian probability, Mann-Whitney U, power and MDE. Result: 7-day retention −0.82 pp (p ≈ 0.002), so keep the gate at level 30.</p>
 <span class="go"><a href="../projects/ab-test/" target="_blank" rel="noopener">Open the notebook ↗</a></span></div>
+<div class="scard" style="--c:#276DC3"><span class="db">R</span><h3>Marketing Mix Model: which channels drive revenue</h3><p>4 years of weekly data, 5 media channels. Regression with adstock and saturation, holdout validation (MAPE 6%), ROI with 95% CI, response curves, budget reallocation: +28% media-driven revenue for the same budget.</p>
+<span class="go"><a href="../projects/mmm/" target="_blank" rel="noopener">Open the report ↗</a></span></div>
 <div class="scard" style="--c:#E37400"><span class="db">GA4 · BigQuery</span><h3>GA4 e-commerce: Google Merchandise Store</h3><p>Raw GA4 events in BigQuery (SQL with CTEs, UNNEST and cohorts): purchase funnel by device, acquisition channels, weekly retention cohorts, countries and products. Interactive dashboard with key findings.</p>
 <span class="go"><a href="../projects/ga4/?lang=en" target="_blank" rel="noopener">Open the dashboard ↗</a></span></div>
 </div></div></main>
