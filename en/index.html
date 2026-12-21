@@ -3,149 +3,323 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mykhailo Revunov — data analytics portfolio</title>
-<meta name="description" content="Projects in SQL, Power BI, Tableau, Excel, Google Sheets, Python, R and Google Analytics 4: BI dashboards, a financial model, business valuation, an A/B test and GA4 analysis in BigQuery. Everything opens in the browser.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23273352'/><rect x='8' y='16' width='4' height='9' fill='%23fff'/><rect x='14' y='11' width='4' height='14' fill='%23fff'/><rect x='20' y='7' width='4' height='18' fill='%23fff'/></svg>">
+<title>Mike Revunov — data analyst</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#1F2A44;--muted:#5B6478;--line:#E3E6EE;--bg:#F6F7FB;--card:#fff;--navy:#273352}
-body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+:root{--bg:#0f1526;--card:#171f36;--ink:#eef1f8;--muted:#9aa5c0;--accent:#ff7a45;--gold:#ffd166}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header{background:var(--navy);color:#fff;padding:36px 0 40px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.langs a{display:inline-block;padding:5px 11px;margin-left:4px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px;text-decoration:none;color:#fff;opacity:.8}
-.langs a.on{background:#fff;color:var(--navy);opacity:1;font-weight:600}
-h1{font-size:34px;font-weight:700;letter-spacing:-.01em;margin-top:22px}
-.role{font-size:17px;opacity:.85;margin-top:2px}
-.lead{max-width:760px;margin-top:16px;font-size:16px;opacity:.92}
-.contacts{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;opacity:.9}
-.contacts a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
-main{padding:34px 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:0 10px 30px rgba(31,42,68,.12);transform:translateY(-2px)}
-.thumb{display:block;aspect-ratio:649/352;background:#e9ecf3;overflow:hidden;border-bottom:1px solid var(--line)}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.ind{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-h2{font-size:18px;margin:4px 0 8px;line-height:1.3}
-.desc{font-size:14px;color:var(--muted);flex:1}
-.chips{margin:14px 0 16px;display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#F0F2F7;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
-.btn:hover{filter:brightness(1.08)}
-.hint{font-size:12px;color:var(--muted);margin-top:7px;text-align:center}
-footer{padding:10px 0 40px;font-size:13px;color:var(--muted)}
-.tools{margin-top:6px}
-.sec{margin:38px 0 6px;font-size:24px}.secsub{color:var(--muted);font-size:15px;margin-bottom:18px;max-width:760px}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
-.scard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .2s}
-.scard:hover{box-shadow:0 8px 24px rgba(31,42,68,.10)}
-.db{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;background:var(--c);padding:2px 8px;border-radius:6px;letter-spacing:.03em}
-.scard h3{font-size:16px;margin:8px 0 4px}.scard p{font-size:13.5px;color:var(--muted);flex:1}
-.scard .go{margin-top:10px;font-size:13px;font-weight:600;color:var(--navy)}
-.scard .go a{text-decoration:none;border-bottom:1px solid rgba(39,51,82,.3)}
-.allsql{display:inline-block;margin-top:16px;font-weight:600;color:var(--navy)}
-@media (max-width:520px){h1{font-size:27px}.grid{grid-template-columns:1fr}}
+/* ---------- hero header ---------- */
+.top{position:relative;padding:20px 24px 6px;max-width:1240px;margin:0 auto}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.5px;font-size:15px;color:var(--muted)}
+.logo b{color:var(--ink)}
+.langs a{color:var(--muted);text-decoration:none;margin-left:12px;font-size:14px}.langs a.on,.langs a:hover{color:var(--ink)}
+.intro{display:grid;grid-template-columns:1.6fr .8fr;gap:24px;align-items:end;margin-top:14px}
+h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-1px}
+h1 .grad{background:linear-gradient(90deg,#ff7a45,#ffd166 50%,#4cc9f0);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.slogan{font-size:clamp(15px,1.4vw,18px);color:#c9d1e6;margin:8px 0 12px;line-height:1.45;max-width:640px}
+.slogan b{color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid #ffffff30;text-decoration:none;font-weight:600;font-size:15px;background:#ffffff0d;color:var(--ink);cursor:pointer;font-family:inherit;transition:.2s}
+.btn:hover{background:#ffffff1f;transform:translateY(-2px)}
+.phones a{text-decoration:none}.phones .sep{opacity:.5;margin:0 2px}
+.btn.tg{background:#229ed9;border-color:#229ed9;color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a0f08}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--card);border:1px solid #ffffff12;border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:26px;font-weight:900}
+.stat span{color:var(--muted);font-size:13px}
+.how{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:6px}
+.how .step{background:#ffffff0d;border:1px solid #ffffff14;border-radius:999px;padding:7px 13px;color:var(--ink)}
+.how .arr{color:var(--accent)}
+.bgstars{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1200px 600px at 80% -10%,#26335f 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#3a1f3d 0,transparent 55%),var(--bg)}
+/* ---------- team ---------- */
+.sec{max-width:1240px;margin:0 auto;padding:6px 24px 20px}
+.sec h2{font-size:clamp(20px,2vw,24px);margin:12px 0 10px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.sec h2 small{font-size:14px;font-weight:400;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{position:relative;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid #ffffff14;cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:left;padding:0;color:inherit;font:inherit;opacity:0;transform:translateY(24px)}
+.card.in{opacity:1;transform:none;transition:opacity .6s,transform .6s}
+.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 18px 40px #0008}
+.card .scene{display:block;width:100%;aspect-ratio:320/220}
+.card .info{padding:10px 14px 12px}
+.card .tool{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.card h3{margin:2px 0 4px;font-size:18px}
+.card p{margin:0;color:#c3cadc;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .more{display:none}
+.card .count{position:absolute;top:10px;left:10px;background:#000a;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;backdrop-filter:blur(4px)}
+/* hero motion */
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.drift{animation:drift 10s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(30px)}}
+/* ---------- panel ---------- */
+.overlay{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:.3s;z-index:9}
+.overlay.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:#f8f6f1;color:#1b2030;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:10;overflow:auto}
+.panel.open{transform:none}
+.ph{position:relative;color:#fff;padding:22px 24px 20px;display:flex;gap:16px;align-items:center}
+.ph svg{width:96px;height:110px;flex:none}
+.ph h2{margin:0;font-size:26px}.ph .tool{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+.ph p{margin:6px 0 0;opacity:.9;font-size:14px;line-height:1.4}
+.close{position:absolute;top:10px;right:14px;border:0;background:#0003;color:#fff;width:34px;height:34px;border-radius:50%;font-size:22px;cursor:pointer}
+.pbody{padding:6px 24px 40px}
+.mission{padding:18px 0;border-bottom:1px solid #e6e1d6;opacity:0;transform:translateY(14px);animation:rise .5s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.mission .tag{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#d2572a}
+.mission h3{margin:4px 0 8px;font-size:18px}
+.mission p{margin:8px 0;font-size:14px;line-height:1.55;color:#3b3f4c}
+.mission a.go{display:inline-block;margin-top:4px;font-weight:700;font-size:14px;color:#1f5fb3;text-decoration:none}
+.mission a.go:hover{text-decoration:underline}
+.shot{width:100%;border-radius:10px;border:1px solid #e3ddd0;display:block}
+.viz{background:#fff;border:1px solid #e6e1d6;border-radius:12px;padding:14px;margin:8px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{background:#f4f1ea;border-radius:10px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:20px;color:#1b2030}.kpi span{font-size:11px;color:#6b6f7c}
+.bars .row{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}
+.bars .bar{height:14px;border-radius:7px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bars .val{text-align:right;color:#555;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,"Courier New",monospace;font-size:12.5px;background:#141a2b;color:#d7e0f5;border-radius:10px;padding:12px 14px;white-space:pre;overflow:auto;min-height:150px;line-height:1.5}
+.code .k{color:#ff9d6e}.code .c{color:#7f8aa8}
+.caret{display:inline-block;width:7px;height:14px;background:#ffd166;vertical-align:-2px;animation:pulse 1s steps(2) infinite}
+.sheet{display:grid;grid-template-columns:90px repeat(5,1fr);font-size:12px;border:1px solid #ddd;border-radius:8px;overflow:hidden}
+.sheet div{padding:5px 6px;border-right:1px solid #eee;border-bottom:1px solid #eee;text-align:right;font-variant-numeric:tabular-nums}
+.sheet .h{background:#1f7244;color:#fff;font-weight:700;text-align:center}
+.sheet .l{text-align:left;background:#f6f6f2;font-weight:600}
+.sheet .f{color:#1f7244}
+.note{font-size:12px;color:#7a7f8c;margin-top:6px}
+footer{color:#7c87a3;font-size:12px;text-align:center;padding:8px 16px 20px}
+/* list mode */
+.list{display:none;max-width:900px;margin:0 auto;padding:0 24px 30px}
+.list h3{margin:22px 0 6px;color:var(--gold)}.list li{margin:5px 0;color:#d6dbea}
+body.listmode .grid{display:none}body.listmode .list{display:block}
+@media (max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.intro{grid-template-columns:1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:22px}.kpis{grid-template-columns:repeat(2,1fr)}.bars .row{grid-template-columns:90px 1fr 60px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="top"><div style="font-weight:600;opacity:.85">Data Analytics Portfolio</div><nav class="langs"><a href="../ua/" class="" hreflang="uk">UA</a><a href="../ru/" class="" hreflang="ru">RU</a><a href="../en/" class="on" hreflang="en">EN</a><a href="../es/" class="" hreflang="es">ES</a></nav></div>
-  <h1>Mykhailo Revunov</h1>
-  <div class="role">Data Analyst | BI Analyst</div>
-  <p class="lead">Projects in SQL, Power BI, Tableau, Excel, Google Sheets, Python, R and Google Analytics 4: BI dashboards, a financial model, business valuation, an A/B test and GA4 analysis in BigQuery. Everything opens in the browser.</p>
-  <div class="contacts"><a href="mailto:mishasave@gmail.com">mishasave@gmail.com</a><span>Spain, remote</span><span>SQL · Power BI · Tableau · Excel · Google Sheets · Python · R · GA4 · BigQuery</span></div>
-</div></header>
-<main><div class="wrap"><h2 class="sec" style="margin-top:0">Power BI dashboards</h2><p class="secsub">6 interactive reports for business owners across different industries. Switch years, pages and filters.</p><div class="grid">
-<article class="card">
-  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiYzdkMTBjYTUtNzI5Mi00ZTlmLWI5ZWQtZTc0MGE5NWMxNTQ2IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/betnova-en.jpg" alt="BetNova — owner dashboard" loading="lazy"></a>
-  <div class="body">
-    <div class="ind" style="color:#14A86F">Sports betting</div>
-    <h2>BetNova — owner dashboard</h2>
-    <p class="desc">Turnover, GGR, hold, NGR, players and FTD. 5 pages with navigation: overview, sport, players, finance, risks.</p>
-    <div class="chips"><span class="chip">Page navigation</span><span class="chip">Synced slicers</span><span class="chip">YoY analysis</span></div>
-    <a class="btn" style="background:#14A86F" href="https://app.powerbi.com/view?r=eyJrIjoiYzdkMTBjYTUtNzI5Mi00ZTlmLWI5ZWQtZTc0MGE5NWMxNTQ2IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
-    <div class="hint">Opens in a new tab, no sign-in required</div>
+<div class="bgstars"></div>
+<div class="top">
+  <div class="nav">
+    <div class="logo"><b>MIKE REVUNOV</b> · DATA ANALYST · SPAIN / REMOTE</div>
+    <div class="langs"><button class="btn" id="toggleList" style="padding:6px 12px;font-size:13px;margin-right:6px">☰ Simple list</button><a  href="../ua/">UA</a><a  href="../ru/">RU</a><a class="on" href="../en/">EN</a><a  href="../es/">ES</a></div>
   </div>
-</article>
-<article class="card">
-  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiMjk3NTk5MTItNzNjNi00ZDhkLWI5NWYtNTkxMDNhZGJkOTAyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/bankgorizont-en.jpg" alt="Bank «Horizon» — key metrics" loading="lazy"></a>
-  <div class="body">
-    <div class="ind" style="color:#2C4A6E">Banking</div>
-    <h2>Bank «Horizon» — key metrics</h2>
-    <p class="desc">Loan portfolio actual vs plan, NPL, net profit waterfall, NIM, CIR, capital adequacy, branches.</p>
-    <div class="chips"><span class="chip">Waterfall</span><span class="chip">Conditional formatting</span><span class="chip">KPI vs target</span></div>
-    <a class="btn" style="background:#2C4A6E" href="https://app.powerbi.com/view?r=eyJrIjoiMjk3NTk5MTItNzNjNi00ZDhkLWI5NWYtNTkxMDNhZGJkOTAyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
-    <div class="hint">Opens in a new tab, no sign-in required</div>
+  <div class="intro">
+    <div>
+      <h1>Mike Revunov · <span class="grad">Any business question. Answered with data.</span></h1>
+      <p class="slogan">Sales, finance, marketing, HR or logistics — I find the numbers, build the model and hand you <b>a clear decision</b>, not a pile of charts.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:mishasave@gmail.com">✉ Hire me · mishasave@gmail.com</a>
+        <a class="btn tg" href="https://t.me/BigMike1923" target="_blank" rel="noopener">✈ Telegram @BigMike1923</a>
+        <span class="btn phones">☎ <a href="tel:+34641318071">+34 641 318 071</a><span class="sep">·</span><a href="tel:+380509810308">+38 050 98 103 08</a></span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="22">0</b><span>projects</span></div>
+      <div class="stat"><b data-count="12">0</b><span>tools</span></div>
+      <div class="stat"><b data-count="8">0</b><span>industries</span></div>
+    </div>
   </div>
-</article>
-<article class="card">
-  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiM2RjMThmZjYtYTU5ZC00NGU1LThhOTAtYWZiOWM0ZTlmZmY1IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/budmarket-en.jpg" alt="BudMarket — chain commercial review" loading="lazy"></a>
-  <div class="body">
-    <div class="ind" style="color:#E8590C">DIY retail (hypermarket chain)</div>
-    <h2>BudMarket — chain commercial review</h2>
-    <p class="desc">Revenue vs last year, like-for-like, categories, store growth heatmap, sales-area efficiency.</p>
-    <div class="chips"><span class="chip">Like-for-like</span><span class="chip">Heatmap</span><span class="chip">Scatter / bubble</span></div>
-    <a class="btn" style="background:#E8590C" href="https://app.powerbi.com/view?r=eyJrIjoiM2RjMThmZjYtYTU5ZC00NGU1LThhOTAtYWZiOWM0ZTlmZmY1IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
-    <div class="hint">Opens in a new tab, no sign-in required</div>
-  </div>
-</article>
-<article class="card">
-  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiMmRjZmIwOTgtODU3Yy00YzAwLWFlYTctNGM4NWU4MTIzYjViIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/agroniva-en.jpg" alt="AgroNiva — season results" loading="lazy"></a>
-  <div class="body">
-    <div class="ind" style="color:#2E7D32">Agriculture</div>
-    <h2>AgroNiva — season results</h2>
-    <p class="desc">Yield actual vs plan, cost per hectare by item, export prices by season, variance by cluster.</p>
-    <div class="chips"><span class="chip">Marketing year (Jul–Jun)</span><span class="chip">Treemap</span><span class="chip">Season comparison</span></div>
-    <a class="btn" style="background:#2E7D32" href="https://app.powerbi.com/view?r=eyJrIjoiMmRjZmIwOTgtODU3Yy00YzAwLWFlYTctNGM4NWU4MTIzYjViIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
-    <div class="hint">Opens in a new tab, no sign-in required</div>
-  </div>
-</article>
-<article class="card">
-  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiYWY5YzAwY2EtYWNkMC00MTliLWJiZWYtNmZlNTE4M2VmM2ZmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/translink-en.jpg" alt="TransLink — transport control center" loading="lazy"></a>
-  <div class="body">
-    <div class="ind" style="color:#C98A12">Logistics</div>
-    <h2>TransLink — transport control center</h2>
-    <p class="desc">OTD, route map, trip margin, cost per km, fleet utilization, top clients and owner alerts.</p>
-    <div class="chips"><span class="chip">Route map</span><span class="chip">Gauge</span><span class="chip">Dynamic alerts</span></div>
-    <a class="btn" style="background:#C98A12" href="https://app.powerbi.com/view?r=eyJrIjoiYWY5YzAwY2EtYWNkMC00MTliLWJiZWYtNmZlNTE4M2VmM2ZmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
-    <div class="hint">Opens in a new tab, no sign-in required</div>
-  </div>
-</article>
-<article class="card">
-  <a class="thumb" href="https://app.powerbi.com/view?r=eyJrIjoiZTYzODlmNTItNTAwOC00YWNmLWExMmYtMmMzYWM4YzNmN2QwIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener"><img src="../assets/smilelab-en.jpg" alt="Smile Lab — dental clinic chain" loading="lazy"></a>
-  <div class="body">
-    <div class="ind" style="color:#2A9D8F">Dental clinics</div>
-    <h2>Smile Lab — dental clinic chain</h2>
-    <p class="desc">New patient funnel, revenue by specialty, patient sources, top doctors, chair utilization.</p>
-    <div class="chips"><span class="chip">Funnel</span><span class="chip">Day × hour heatmap</span><span class="chip">RANKX</span></div>
-    <a class="btn" style="background:#2A9D8F" href="https://app.powerbi.com/view?r=eyJrIjoiZTYzODlmNTItNTAwOC00YWNmLWExMmYtMmMzYWM4YzNmN2QwIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9" target="_blank" rel="noopener">Open interactive report ↗</a>
-    <div class="hint">Opens in a new tab, no sign-in required</div>
-  </div>
-</article>
-</div><h2 class="sec">SQL projects</h2><p class="secsub">Analytical queries and financial statements in SQL: business questions, data schema, queries and findings in each README.</p><div class="sgrid"><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-retail-budmarket-postgresql" target="_blank" rel="noopener">
-<span class="db">PostgreSQL</span><h3>BudMarket — DIY retail analytics</h3><p>Like-for-like, plan vs actual, ABC analysis, seasonality, inventory turnover.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-betting-betnova-postgresql" target="_blank" rel="noopener">
-<span class="db">PostgreSQL</span><h3>BetNova — retention, LTV, segmentation</h3><p>Cohorts, LTV vs CAC, RFM, churn, bonus abuse.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#A91D22" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-logistics-translink-mssql" target="_blank" rel="noopener">
-<span class="db">MS SQL Server</span><h3>TransLink — transport operations</h3><p>On-time delivery, route profitability, delay streaks, fleet utilization.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#00758F" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-ecommerce-pokupai-mysql" target="_blank" rel="noopener">
-<span class="db">MySQL</span><h3>Pokupai — e-commerce analytics</h3><p>Site funnel, repeat purchases, market basket, discounts, returns.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#336791" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-finance-statements-postgresql" target="_blank" rel="noopener">
-<span class="db">PostgreSQL</span><h3>3 financial statements from journal entries</h3><p>P&L, balance sheet and cash flow (direct and indirect), budget vs actual, ratios.</p><span class="go">Open on GitHub ↗</span></a><a class="scard" style="--c:#00758F" href="https://github.com/revunov-data/sql-portfolio/tree/main/sql-finance-agroniva-mysql" target="_blank" rel="noopener">
-<span class="db">MySQL</span><h3>AgroNiva — agri-holding financials</h3><p>P&L by season and crop, working capital, unit economics, FX scenarios.</p><span class="go">Open on GitHub ↗</span></a></div>
-<a class="allsql" href="https://github.com/revunov-data/sql-portfolio" target="_blank" rel="noopener">All SQL projects on GitHub ↗</a><h2 class="sec">Excel and Google Sheets</h2><p class="secsub">Financial modelling and marketing analytics built on live formulas — no macros, no pasted values.</p><div class="sgrid">
-<div class="scard" style="--c:#217346"><span class="db">Excel</span><h3>Koshyk — discount supermarket chain financial model</h3><p>Linked P&L, balance sheet and cash flow: actuals 2024–2025, forecast 2026–2030, 3 scenarios. Revenue from traffic and ticket, front and back margin, negative working capital, revolver, balance checks.</p>
-<span class="go"><a href="https://view.officeapps.live.com/op/view.aspx?src=https://revunov-data.github.io/files/Koshyk_Financial_Model_EN.xlsx" target="_blank" rel="noopener">Open in browser ↗</a> &nbsp;·&nbsp; <a href="../files/Koshyk_Financial_Model_EN.xlsx" download>Download .xlsx ↓</a></span></div>
-<div class="scard" style="--c:#0F9D58"><span class="db">Google Sheets</span><h3>LuckyOrbit Casino — marketing analytics</h3><p>≈30 middle-level metrics: CAC, DAU/MAU, ARPU/ARPPU, GGR/NGR, retention D1–D30 and M0–M12 cohorts, LTV, LTV/CAC, ROMI, channel payback. Channel and month filters.</p>
-<span class="go"><a href="https://docs.google.com/spreadsheets/d/1Jft9GAc_Oczv96yj23qHhz7YUSceyMH0kN8L9JXGIkk/edit?usp=sharing" target="_blank" rel="noopener">Open Google Sheet ↗</a></span></div>
-</div><h2 class="sec">Business valuation in Tableau</h2><p class="secsub">Seven valuation methods brought to one weighted conclusion, with sensitivity tables on every key assumption.</p><div class="sgrid"><div class="scard" style="--c:#E97627"><span class="db">Tableau</span><h3>Levantia Properties — real-estate company valuation</h3><p>DCF (Gordon growth and exit cap rate, WACC build-up), NAV by income, sales-comparison and cost approaches, peer multiples EV/EBITDA and P/NAV, football field. Development project: NPV, IRR, profitability index, MOIC, payback, J-curve, NPV profile. 4 dashboards.</p>
-<span class="go"><a href="https://public.tableau.com/app/profile/mykhailo.saveliev6318/viz/LevantiaProperties-BusinessValuationEN/Summary" target="_blank" rel="noopener">Open in Tableau Public ↗</a></span></div>
-</div><h2 class="sec">Python, R, A/B tests and Google Analytics</h2><p class="secsub">Statistics and product analytics on real experiment data, simulated marketing data and raw GA4 events in BigQuery.</p><div class="sgrid"><div class="scard" style="--c:#3776AB"><span class="db">Python</span><h3>A/B test: Cookie Cats mobile game</h3><p>90,000 players, gate at level 30 vs 40. SRM check, z-test and chi-square, bootstrap, Bayesian probability, Mann-Whitney U, power and MDE. Result: 7-day retention −0.82 pp (p ≈ 0.002), so keep the gate at level 30.</p>
-<span class="go"><a href="../projects/ab-test/" target="_blank" rel="noopener">Open the notebook ↗</a></span></div>
-<div class="scard" style="--c:#276DC3"><span class="db">R</span><h3>Marketing Mix Model: which channels drive revenue</h3><p>4 years of weekly data, 5 media channels. Regression with adstock and saturation, holdout validation (MAPE 6%), ROI with 95% CI, response curves, budget reallocation: +28% media-driven revenue for the same budget.</p>
-<span class="go"><a href="../projects/mmm/" target="_blank" rel="noopener">Open the report ↗</a></span></div>
-<div class="scard" style="--c:#E37400"><span class="db">GA4 · BigQuery</span><h3>GA4 e-commerce: Google Merchandise Store</h3><p>Raw GA4 events in BigQuery (SQL with CTEs, UNNEST and cohorts): purchase funnel by device, acquisition channels, weekly retention cohorts, countries and products. Interactive dashboard with key findings.</p>
-<span class="go"><a href="../projects/ga4/?lang=en" target="_blank" rel="noopener">Open the dashboard ↗</a></span></div>
-</div></div></main>
-<footer><div class="wrap">Data in the business projects is fictional and generated for this portfolio; company names are made up. The Python and GA4 projects use real public datasets (Kaggle, Google BigQuery).<div class="tools">© 2026 Mykhailo Revunov</div></div></footer>
+</div>
+
+<div class="sec" id="team">
+  <h2>My team of superpowers <small>each hero is one skill — click to see its missions</small></h2>
+  <div class="grid" id="grid"></div>
+  <div class="list" id="list"></div>
+</div>
+
+<footer>Business projects use fictional data and invented company names; the Python and GA4 projects use real public datasets. <a href="classic.html">Classic portfolio page →</a><br>© 2026 Mike Revunov · <a href="mailto:mishasave@gmail.com">mishasave@gmail.com</a> · <a href="https://t.me/BigMike1923">Telegram</a> · <a href="tel:+34641318071">+34 641 318 071</a> · <a href="tel:+380509810308">+38 050 98 103 08</a> · <a href="https://github.com/revunov-data" target="_blank" rel="noopener">GitHub</a></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="panel" id="panel" aria-hidden="true"><div id="pin"></div></aside>
+
+<script>
+const IMG = {"betnova": "../assets/betnova-en.jpg", "bankgorizont": "../assets/bankgorizont-en.jpg", "budmarket": "../assets/budmarket-en.jpg", "agroniva": "../assets/agroniva-en.jpg", "translink": "../assets/translink-en.jpg", "smilelab": "../assets/smilelab-en.jpg", "fabric1": "../assets/fabric-overview.jpg", "alx": "../assets/novagro-anylogistix.jpg"};
+const L = {"dec": ".", "open": "open ↗", "heroview": "Hero view", "simple": "Simple list", "pl": ["Revenue", "Gross margin", "EBITDA", "Net debt"], "excelNote": "Every cell is a formula — no hard-coded numbers; 3 scenarios switch the whole model.", "lk": ["forecast sales", "bonus payable", "bonus % of sales", "accrual true-up"], "ff": "Football field — value range by method (schematic)", "methods": ["DCF (Gordon)", "DCF (exit cap)", "NAV", "Comparables", "EV/EBITDA", "P/NAV", "Cost approach"], "gate": ["Gate at level 30", "Gate at level 40"], "abNote": "7-day retention, 90,189 players. Difference −0.82 pp, p ≈ 0.002.", "mmm": ["media-driven revenue, same budget", "holdout error (MAPE)", "media channels", "years of weekly data"], "hr": ["Stores, before", "Stores, after"], "hrNote": "Annualised voluntary turnover in stores; difference-in-differences vs control sites −15.9 pp.", "fab": ["$100k grew to (60/40)", "years of ETF data", "portfolios", "CAGR, 60/40"], "port": ["Base case", "Sea ports at 50%", "Sea ports closed"], "portNote": "Total cost incl. $500/t penalty for grain left unsold. anyLogistix and the Python LP match to the dollar."};
+const fx=(v,d)=>v.toFixed(d).replace('.',L.dec||'.');
+L.plural = n=>n===1?'mission':'missions';
+const H = [{"id": "powerbi", "tool": "Power BI", "name": "Captain Dashboard", "pose": "point", "power": "Live dashboards an owner reads in 30 seconds.", "colors": {"suit": "#f2c811", "suit2": "#1d2333", "cape": "#d9a400", "accent": "#f2c811", "skin": "#f1c7a5", "hair": "#3b2a20", "mask": "#1d2333", "belt": "#ffd166", "boot": "#1d2333", "glove": "#1d2333", "emblemBg": "#1d2333"}, "emblem": "<rect x=\"-8\" y=\"0\" width=\"4\" height=\"7\" fill=\"#f2c811\"/><rect x=\"-2\" y=\"-5\" width=\"4\" height=\"12\" fill=\"#f2c811\"/><rect x=\"4\" y=\"-9\" width=\"4\" height=\"16\" fill=\"#f2c811\"/>", "scene": {"sky1": "#2b3a67", "sky2": "#0f1526"}, "missions": [{"tag": "Sports betting", "title": "BetNova — owner dashboard", "img": "betnova", "desc": "Turnover, GGR, hold, NGR, players and FTD. 5 linked pages: overview, sport, players, finance, risks.", "link": "https://app.powerbi.com/view?r=eyJrIjoiYzdkMTBjYTUtNzI5Mi00ZTlmLWI5ZWQtZTc0MGE5NWMxNTQ2IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9", "cta": "Open interactive report ↗", "short": "Sports betting"}, {"tag": "Banking", "title": "Bank «Horizon» — key metrics", "img": "bankgorizont", "desc": "Loan portfolio actual vs plan, NPL, net profit waterfall, NIM, CIR, capital adequacy, branches.", "link": "https://app.powerbi.com/view?r=eyJrIjoiMjk3NTk5MTItNzNjNi00ZDhkLWI5NWYtNTkxMDNhZGJkOTAyIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9", "cta": "Open interactive report ↗", "short": "Banking"}, {"tag": "DIY retail", "title": "BudMarket — chain commercial review", "img": "budmarket", "desc": "Revenue vs last year, like-for-like, categories, store growth heatmap, sales-area efficiency.", "link": "https://app.powerbi.com/view?r=eyJrIjoiM2RjMThmZjYtYTU5ZC00NGU1LThhOTAtYWZiOWM0ZTlmZmY1IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9", "cta": "Open interactive report ↗", "short": "DIY retail"}, {"tag": "Agriculture", "title": "AgroNiva — season results", "img": "agroniva", "desc": "Yield actual vs plan, cost per hectare, export prices by season, variance by cluster.", "link": "https://app.powerbi.com/view?r=eyJrIjoiMmRjZmIwOTgtODU3Yy00YzAwLWFlYTctNGM4NWU4MTIzYjViIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9", "cta": "Open interactive report ↗", "short": "Agriculture"}, {"tag": "Logistics", "title": "TransLink — transport control center", "img": "translink", "desc": "On-time delivery, route map, trip margin, cost per km, fleet utilization and owner alerts.", "link": "https://app.powerbi.com/view?r=eyJrIjoiYWY5YzAwY2EtYWNkMC00MTliLWJiZWYtNmZlNTE4M2VmM2ZmIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9", "cta": "Open interactive report ↗", "short": "Logistics"}, {"tag": "Dental clinics", "title": "Smile Lab — clinic chain", "img": "smilelab", "desc": "New patient funnel, revenue by specialty, patient sources, top doctors, chair utilization.", "link": "https://app.powerbi.com/view?r=eyJrIjoiZTYzODlmNTItNTAwOC00YWNmLWExMmYtMmMzYWM4YzNmN2QwIiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9", "cta": "Open interactive report ↗", "short": "Dental clinics"}]}, {"id": "sql", "tool": "SQL", "name": "The Query", "pose": "point", "vizOnce": true, "power": "Finds the number that matters in millions of rows.", "colors": {"suit": "#2f6fdb", "suit2": "#173a75", "cape": "#4cc9f0", "accent": "#4cc9f0", "skin": "#c98e6b", "hair": "#1b1b1b", "mask": "#173a75", "belt": "#ffd166", "boot": "#173a75", "glove": "#173a75", "emblemBg": "#0f1526"}, "emblem": "<text x=\"0\" y=\"5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#4cc9f0\" font-family=\"Consolas,monospace\">{ }</text>", "scene": {"sky1": "#1d3557", "sky2": "#0b132b"}, "missions": [{"tag": "PostgreSQL · betting", "title": "BetNova — retention, LTV, segmentation", "desc": "Cohorts, LTV vs CAC, RFM, churn, bonus abuse.", "link": "https://github.com/revunov-data/sql-portfolio/tree/main/sql-betting-betnova-postgresql", "cta": "Open on GitHub ↗", "short": "PostgreSQL · betting"}, {"tag": "PostgreSQL · retail", "title": "BudMarket — DIY retail analytics", "desc": "Like-for-like, plan vs actual, ABC analysis, seasonality, inventory turnover.", "link": "https://github.com/revunov-data/sql-portfolio/tree/main/sql-retail-budmarket-postgresql", "cta": "Open on GitHub ↗", "short": "PostgreSQL · retail"}, {"tag": "MS SQL Server · logistics", "title": "TransLink — transport operations", "desc": "On-time delivery, route profitability, delay streaks, fleet utilization.", "link": "https://github.com/revunov-data/sql-portfolio/tree/main/sql-logistics-translink-mssql", "cta": "Open on GitHub ↗", "short": "MS SQL Server · logistics"}, {"tag": "MySQL · e-commerce", "title": "Pokupai — e-commerce analytics", "desc": "Site funnel, repeat purchases, market basket, discounts, returns.", "link": "https://github.com/revunov-data/sql-portfolio/tree/main/sql-ecommerce-pokupai-mysql", "cta": "Open on GitHub ↗", "short": "MySQL · e-commerce"}, {"tag": "PostgreSQL · finance", "title": "3 financial statements from journal entries", "desc": "P&L, balance sheet and cash flow (direct and indirect), budget vs actual, ratios.", "link": "https://github.com/revunov-data/sql-portfolio/tree/main/sql-finance-statements-postgresql", "cta": "Open on GitHub ↗", "short": "PostgreSQL · finance"}, {"tag": "MySQL · finance", "title": "AgroNiva — agri-holding financials", "desc": "P&L by season and crop, working capital, unit economics, FX scenarios.", "link": "https://github.com/revunov-data/sql-portfolio/tree/main/sql-finance-agroniva-mysql", "cta": "Open on GitHub ↗", "short": "MySQL · finance"}]}, {"id": "excel", "tool": "Excel · Google Sheets", "name": "The Modeler", "pose": "point", "vizOnce": true, "power": "3-statement financial models, every cell a live formula.", "colors": {"suit": "#1f9d55", "suit2": "#0f5132", "cape": "#2fbf71", "accent": "#4ade80", "skin": "#f5d0b5", "hair": "#a0522d", "mask": "#0f5132", "belt": "#ffd166", "boot": "#0f5132", "glove": "#0f5132", "emblemBg": "#fff"}, "emblem": "<text x=\"0\" y=\"6\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#1f7244\" font-family=\"Segoe UI,system-ui\">X</text>", "scene": {"sky1": "#2d6a4f", "sky2": "#081c15"}, "missions": [{"tag": "Excel · retail finance", "title": "Koshyk — discount supermarket financial model", "desc": "Linked P&L, balance sheet and cash flow: actuals 2024–2025, forecast 2026–2030, 3 scenarios, revolver and balance checks.", "link": "https://view.officeapps.live.com/op/view.aspx?src=https://revunov-data.github.io/files/Koshyk_Financial_Model_EN.xlsx", "cta": "Open in browser ↗", "short": "Excel · retail finance"}, {"tag": "Google Sheets · iGaming marketing", "title": "LuckyOrbit Casino — marketing analytics", "desc": "≈30 metrics: CAC, DAU/MAU, ARPU, GGR/NGR, retention cohorts, LTV/CAC, ROMI, channel payback.", "link": "https://docs.google.com/spreadsheets/d/1Jft9GAc_Oczv96yj23qHhz7YUSceyMH0kN8L9JXGIkk/edit?usp=sharing", "cta": "Open Google Sheet ↗", "short": "Google Sheets · iGaming marketing"}]}, {"id": "tableau", "tool": "Tableau", "name": "The Valuator", "pose": "fly", "power": "What a company is really worth: 7 methods, 1 answer.", "colors": {"suit": "#e15759", "suit2": "#6b2737", "cape": "#f28e2b", "accent": "#f28e2b", "skin": "#8d5a3b", "hair": "#111", "mask": "#6b2737", "belt": "#ffd166", "boot": "#6b2737", "glove": "#6b2737", "emblemBg": "#fff"}, "emblem": "<g><rect x=\"-1.5\" y=\"-9\" width=\"3\" height=\"18\" fill=\"#4e79a7\"/><rect x=\"-9\" y=\"-1.5\" width=\"18\" height=\"3\" fill=\"#e15759\"/><rect x=\"-6\" y=\"-6\" width=\"2\" height=\"5\" fill=\"#f28e2b\"/><rect x=\"4\" y=\"2\" width=\"2\" height=\"5\" fill=\"#59a14f\"/></g>", "scene": {"sky1": "#5a3d7a", "sky2": "#1a1030"}, "missions": [{"tag": "Tableau · real estate", "title": "Levantia Properties — business valuation", "desc": "DCF (Gordon and exit cap), NAV, sales comparison, cost approach, EV/EBITDA and P/NAV multiples combined in a football field; development project NPV, IRR, MOIC, J-curve. 4 dashboards.", "link": "https://public.tableau.com/app/profile/mykhailo.saveliev6318/viz/LevantiaProperties-BusinessValuationEN/Summary", "cta": "Open in Tableau Public ↗", "short": "Tableau · real estate"}]}, {"id": "looker", "tool": "Looker Studio", "name": "Bonus Hunter", "pose": "point", "power": "Which customer to push to the next bonus tier, and why.", "colors": {"suit": "#4285f4", "suit2": "#1a3d8f", "cape": "#fbbc05", "accent": "#fbbc05", "skin": "#f1c7a5", "hair": "#c48a3a", "mask": "#1a3d8f", "belt": "#ffd166", "boot": "#1a3d8f", "glove": "#1a3d8f", "emblemBg": "#fff"}, "emblem": "<g><circle r=\"8\" fill=\"none\" stroke=\"#34a853\" stroke-width=\"3\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"900\" fill=\"#ea4335\">%</text></g>", "scene": {"sky1": "#3a6ea5", "sky2": "#13294b"}, "missions": [{"tag": "Looker Studio · FMCG", "title": "Solaria Foods — retro-bonus tracker 2026", "desc": "12 retail customers on a tiered retro-bonus: forecast sales, bonus payable, accrual true-up and the gap to the next tier for every customer.", "link": "https://datastudio.google.com/reporting/ccfbe0a3-d71d-442f-9934-5080d0fd3968", "cta": "Open dashboard ↗", "short": "Looker Studio · FMCG"}]}, {"id": "lab", "tool": "Python · R", "name": "Doctor Significance", "pose": "point", "power": "Proves what really works: A/B tests, MMM, causal analysis.", "colors": {"suit": "#7b2cbf", "suit2": "#3c096c", "cape": "#9ff0c8", "accent": "#9ff0c8", "skin": "#e0ac8a", "hair": "#2a1a12", "mask": "#3c096c", "belt": "#ffd166", "boot": "#3c096c", "glove": "#3c096c", "emblemBg": "#fff"}, "emblem": "<g><path d=\"M-3,-8 h6 v6 l5,9 h-16 l5,-9z\" fill=\"#3776ab\"/><circle cx=\"0\" cy=\"4\" r=\"1.5\" fill=\"#ffd43b\"/></g>", "scene": {"sky1": "#3c096c", "sky2": "#10002b"}, "missions": [{"tag": "Python · product A/B test", "title": "Cookie Cats — should the gate move to level 40?", "viz": "ab", "desc": "SRM check, z-test, chi-square, bootstrap, Bayesian probability, Mann-Whitney U, power and MDE. Answer: keep the gate at level 30.", "link": "../projects/ab-test/", "cta": "Open the notebook ↗", "short": "Python · product A/B test"}, {"tag": "R · marketing", "title": "Marketing Mix Model — which channels drive revenue", "viz": "mmm", "desc": "Regression with adstock and saturation, ROI with 95% CI, response curves and a budget reallocation that lifts media-driven revenue for the same spend.", "link": "../projects/mmm/", "cta": "Open the report ↗", "short": "R · marketing"}, {"tag": "Python · Streamlit · HR", "title": "Wealdmere people analytics (DataDNA challenge)", "viz": "hr", "desc": "Did the store rota and pay reset work, where the company loses people in year one, which hiring channels to fund, absence and the gender pay gap.", "link": "https://wealdmere-hr-analytics.streamlit.app", "cta": "Open the live app ↗", "short": "Python · Streamlit · HR"}]}, {"id": "cloud", "tool": "Microsoft Fabric · BigQuery", "name": "Lakehouse Titan", "pose": "fly", "power": "Cloud pipelines from raw files to a published report.", "colors": {"suit": "#0f9d8a", "suit2": "#0b4f6c", "cape": "#4cc9f0", "accent": "#4cc9f0", "skin": "#f1c7a5", "hair": "#e8e8e8", "mask": "#0b4f6c", "belt": "#ffd166", "boot": "#0b4f6c", "glove": "#0b4f6c", "emblemBg": "#0b1020"}, "emblem": "<g fill=\"none\" stroke-width=\"2.5\"><path d=\"M-8,4 a5,5 0 0 1 2,-9 a6,6 0 0 1 11,1 a4,4 0 0 1 3,8 z\" stroke=\"#4cc9f0\"/></g>", "scene": {"sky1": "#4895ef", "sky2": "#1b2a4a"}, "missions": [{"tag": "Microsoft Fabric · investing", "title": "Multi-asset portfolio lab", "viz": "fabric", "desc": "Lakehouse bronze/silver/gold → PySpark notebooks → Direct Lake model → Power BI report, all deployed from code via the Fabric REST API. Stocks, bonds, gold and silver since 2007.", "link": "https://github.com/revunov-data/fabric-multi-asset-portfolio", "cta": "Open on GitHub ↗", "short": "Microsoft Fabric · investing"}, {"tag": "GA4 · BigQuery · e-commerce", "title": "Google Merchandise Store — GA4 analysis", "desc": "Raw GA4 events in BigQuery (CTEs, UNNEST, cohorts): purchase funnel by device, channels, weekly retention, countries and products.", "link": "../projects/ga4/?lang=en", "cta": "Open the dashboard ↗", "short": "GA4 · BigQuery · e-commerce"}]}, {"id": "port", "tool": "Python LP · anyLogistix", "name": "The Optimizer", "pose": "point", "power": "Cheapest way to move 3 Mt of grain, even if a port closes.", "colors": {"suit": "#d1543b", "suit2": "#6d1f12", "cape": "#ffb36b", "accent": "#ffb36b", "skin": "#c98e6b", "hair": "#1b1b1b", "mask": "#6d1f12", "belt": "#ffd166", "boot": "#6d1f12", "glove": "#6d1f12", "emblemBg": "#fff"}, "emblem": "<g><path d=\"M-9,2 h18 l-3,5 h-12z\" fill=\"#1e5f8c\"/><rect x=\"-5\" y=\"-6\" width=\"4\" height=\"7\" fill=\"#d1543b\"/><rect x=\"0\" y=\"-6\" width=\"4\" height=\"7\" fill=\"#ffd166\"/></g>", "scene": {"sky1": "#ff9e6d", "sky2": "#3a2a4d"}, "missions": [{"tag": "Supply chain · agriculture", "title": "Novagro — Ukrainian grain export network", "desc": "3.0 Mt from elevators to 5 markets through sea, Danube and rail gateways, solved twice: Python linear programme and anyLogistix — the results match to the dollar.", "link": "https://github.com/revunov-data/novagro-grain-logistics", "cta": "Open on GitHub ↗", "short": "Supply chain · agriculture"}]}];
+
+/* ---------- original hero figure (SVG) ---------- */
+function WEAPON(h){
+  const hand = h.pose==='fly'?[156,72]:[165,77];
+  const W={
+   excel:`<g><animateTransform attributeName="transform" type="rotate" values="-12 0 0;10 0 0;-12 0 0" dur="1.6s" repeatCount="indefinite"/>
+     <rect x="-3" y="-58" width="6" height="66" rx="2" fill="#7a4a24"/>
+     <rect x="-24" y="-84" width="48" height="30" rx="4" fill="#1f7244" stroke="#0f3d24" stroke-width="2"/>
+     <path d="M-24,-74 h48 M-24,-64 h48 M-8,-84 v30 M8,-84 v30" stroke="#ffffff55"/>
+     <text x="0" y="-62" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="Segoe UI,system-ui">X</text></g>`,
+   powerbi:`<g transform="translate(4,-8)"><rect x="-30" y="-46" width="54" height="60" rx="9" fill="#1d2333" stroke="#f2c811" stroke-width="3"/>
+     ${[0,1,2].map(i=>`<rect x="${-20+i*15}" y="0" width="10" height="10" fill="#f2c811"><animate attributeName="height" values="${8+i*6};${20+i*8};${8+i*6}" dur="1.8s" begin="${i*.2}s" repeatCount="indefinite"/><animate attributeName="y" values="${2-i*6};${-10-i*8};${2-i*6}" dur="1.8s" begin="${i*.2}s" repeatCount="indefinite"/></rect>`).join('')}</g>`,
+   sql:`<g><line x1="0" y1="12" x2="0" y2="-66" stroke="#9fb4d9" stroke-width="4" stroke-linecap="round"/>
+     <circle cy="-78" r="20" fill="#4cc9f0" opacity=".35"><animate attributeName="r" values="16;24;16" dur="1.6s" repeatCount="indefinite"/></circle>
+     <g fill="#4cc9f0" stroke="#0b3a5c" stroke-width="1.5"><ellipse cy="-70" rx="12" ry="4"/><rect x="-12" y="-86" width="24" height="16"/><ellipse cy="-86" rx="12" ry="4" fill="#9fe6ff"/></g></g>`,
+   tableau:`<g><line x1="0" y1="10" x2="0" y2="-56" stroke="#f4e3c3" stroke-width="4" stroke-linecap="round"/>
+     <g transform="translate(0,-70)"><g class="spin"><rect x="-3" y="-16" width="6" height="32" fill="#4e79a7"/><rect x="-16" y="-3" width="32" height="6" fill="#e15759"/><rect x="-11" y="-12" width="4" height="8" fill="#f28e2b"/><rect x="7" y="4" width="4" height="8" fill="#59a14f"/></g></g></g>`,
+   looker:`<g><line x1="0" y1="10" x2="10" y2="-30" stroke="#5a3d1e" stroke-width="6" stroke-linecap="round"/>
+     <g transform="translate(16,-52)"><circle r="22" fill="#ffffff35" stroke="#fbbc05" stroke-width="5"/>
+     ${[0,1,2].map(i=>`<rect x="${-10+i*7}" y="0" width="5" height="8" fill="${['#4285f4','#34a853','#ea4335'][i]}"><animate attributeName="height" values="${4+i*3};${10+i*4};${4+i*3}" dur="1.5s" begin="${i*.2}s" repeatCount="indefinite"/><animate attributeName="y" values="${6-i*3};${-i*4};${6-i*3}" dur="1.5s" begin="${i*.2}s" repeatCount="indefinite"/></rect>`).join('')}
+     <animateTransform attributeName="transform" type="translate" values="16,-52;20,-56;16,-52" dur="2s" repeatCount="indefinite"/></g></g>`,
+   lab:`<g><path d="M-6,-50 h12 v14 l12,24 a6,6 0 0 1 -5,9 h-26 a6,6 0 0 1 -5,-9 l12,-24z" fill="#ffffffcc" stroke="#9ff0c8" stroke-width="2"/>
+     <path d="M-14,-18 h28 l5,9 a4,4 0 0 1 -4,6 h-30 a4,4 0 0 1 -4,-6z" fill="#9ff0c8"><animate attributeName="fill" values="#9ff0c8;#3776ab;#ffd43b;#9ff0c8" dur="3s" repeatCount="indefinite"/></path>
+     ${[0,1,2].map(i=>`<circle cx="${-4+i*4}" cy="-12" r="2" fill="#fff"><animate attributeName="cy" values="-10;-70" dur="1.8s" begin="${i*.5}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.8s" begin="${i*.5}s" repeatCount="indefinite"/></circle>`).join('')}</g>`,
+   cloud:`<g><line x1="0" y1="10" x2="0" y2="-54" stroke="#cfe8ff" stroke-width="4" stroke-linecap="round"/>
+     <g transform="translate(0,-66)"><path d="M-20,8 a9,9 0 0 1 3,-16 a12,12 0 0 1 22,0 a9,9 0 0 1 15,16 z" fill="#fff" stroke="#4cc9f0" stroke-width="2"/>
+     ${[0,1,2].map(i=>`<rect x="${-10+i*8}" y="-10" width="5" height="5" fill="${['#ff7a45','#ffd166','#59a14f'][i]}"><animate attributeName="y" values="-8;-40" dur="1.6s" begin="${i*.4}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" begin="${i*.4}s" repeatCount="indefinite"/></rect>`).join('')}</g></g>`,
+   port:`<g><animateTransform attributeName="transform" type="rotate" values="-8 0 0;8 0 0;-8 0 0" dur="2s" repeatCount="indefinite"/>
+     <g fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round"><line x1="0" y1="8" x2="0" y2="-62"/><circle cy="-70" r="7"/><line x1="-14" y1="-48" x2="14" y2="-48"/><path d="M-22,-8 a22,22 0 0 0 44,0"/></g></g>`
+  };
+  return W[h.id]?`<g transform="translate(${hand[0]},${hand[1]})">${W[h.id]}</g>`:'';
+}
+
+function heroSVG(h, w){
+  const c=h.colors, id=h.id;
+  const cape = h.pose==='fly'
+    ? `<path fill="${c.cape}" d="M70,95 C40,120 20,150 6,190 C40,175 60,170 80,150 Z"><animate attributeName="d" dur="1.4s" repeatCount="indefinite" values="M70,95 C40,120 20,150 6,190 C40,175 60,170 80,150 Z;M70,95 C42,125 24,160 2,200 C38,182 60,172 80,150 Z;M70,95 C40,120 20,150 6,190 C40,175 60,170 80,150 Z"/></path>`
+    : `<path fill="${c.cape}" d="M70,92 L130,92 L150,205 C120,214 80,214 50,205 Z"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M70,92 L130,92 L150,205 C120,214 80,214 50,205 Z;M70,92 L130,92 L158,203 C124,216 80,214 46,207 Z;M70,92 L130,92 L150,205 C120,214 80,214 50,205 Z"/></path>`;
+  const legs = h.pose==='fly'
+    ? `<path fill="${c.suit}" d="M88,150 L120,150 L160,178 L152,190 L110,172 Z"/><path fill="${c.suit2}" d="M92,160 L118,158 L150,196 L140,204 L104,178 Z"/><path fill="${c.boot}" d="M152,180 L172,178 L168,192 L156,192 Z"/><path fill="${c.boot}" d="M142,196 L160,198 L152,210 L138,206 Z"/>`
+    : `<rect x="82" y="148" width="15" height="52" rx="6" fill="${c.suit2}"/><rect x="103" y="148" width="15" height="52" rx="6" fill="${c.suit2}"/><path fill="${c.boot}" d="M80,186 h19 v20 h-23 z"/><path fill="${c.boot}" d="M101,186 h19 v20 h4 v0 h-23 z"/>`;
+  const arms = h.pose==='fly'
+    ? `<path fill="${c.suit}" d="M110,100 L150,70 L158,78 L120,112 Z"/><circle cx="156" cy="72" r="9" fill="${c.glove}"/><path fill="${c.suit}" d="M80,104 L60,128 L68,134 L90,112 Z"/><circle cx="62" cy="132" r="8" fill="${c.glove}"/>`
+    : h.pose==='point'
+    ? `<path fill="${c.suit}" d="M120,100 L160,74 L166,84 L128,112 Z"/><circle cx="165" cy="77" r="9" fill="${c.glove}"/><path fill="${c.suit}" d="M80,100 L64,128 L76,140 L88,118 Z"/><circle cx="72" cy="140" r="9" fill="${c.glove}"/>`
+    : `<path fill="${c.suit}" d="M80,100 L60,124 L76,146 L86,130 Z"/><circle cx="74" cy="142" r="9" fill="${c.glove}"/><path fill="${c.suit}" d="M120,100 L140,124 L124,146 L114,130 Z"/><circle cx="126" cy="142" r="9" fill="${c.glove}"/>`;
+  return `<svg viewBox="0 0 200 220" overflow="visible" width="${w||200}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g class="float">
+    ${cape}
+    ${legs}
+    <path fill="${c.suit}" d="M78,92 C78,88 122,88 122,92 L118,150 L82,150 Z"/>
+    <rect x="80" y="140" width="40" height="9" rx="3" fill="${c.belt}"/>
+    ${arms}
+    ${WEAPON(h)}
+    <circle cx="100" cy="116" r="15" fill="${c.emblemBg}" stroke="${c.belt}" stroke-width="3"/>
+    <g transform="translate(100,116)">${h.emblem}</g>
+    <rect x="93" y="80" width="14" height="12" fill="${c.skin}"/>
+    <circle cx="100" cy="66" r="19" fill="${c.skin}"/>
+    <path fill="${c.hair}" d="${c.hairPath||'M81,62 C82,44 118,42 119,62 C112,54 92,52 81,62 Z'}"/>
+    <path fill="${c.mask}" d="M82,63 h36 v9 c-6,2 -12,-2 -18,0 c-6,-2 -12,2 -18,0 z"/>
+    <circle cx="93" cy="67" r="2" fill="#fff"/><circle cx="107" cy="67" r="2" fill="#fff"/>
+    <path d="M94,77 q6,4 12,0" stroke="#5b3a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g></svg>`;
+}
+
+/* ---------- card scenes ---------- */
+function scene(h){
+  const s=h.scene, c=h.colors;
+  return `<svg class="scene" viewBox="0 100 320 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+   <defs><linearGradient id="g${h.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.sky1}"/><stop offset="1" stop-color="${s.sky2}"/></linearGradient></defs>
+   <rect width="320" height="328" fill="url(#g${h.id})"/>
+   ${SCENES[h.id]}
+   <g transform="translate(78,150) scale(.82)">${heroSVG(h,200).replace('<svg','<svg width="200" height="220"')}</g>
+  </svg>`;
+}
+const twinkle=(x,y,d)=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"><animate attributeName="opacity" values="0;1;0" dur="${d}s" repeatCount="indefinite"/></circle>`;
+const SCENES={
+ powerbi:`${twinkle(40,30,2)}${twinkle(250,50,3)}${twinkle(150,20,2.5)}
+   <g fill="#1b2747">${[0,40,75,120,160,200,240,280].map((x,i)=>`<rect x="${x}" y="${150+(i*37)%70}" width="36" height="200"/>`).join('')}</g>
+   <g fill="#ffd166">${Array.from({length:26},(_,i)=>`<rect x="${8+(i*47)%300}" y="${190+(i*29)%110}" width="6" height="6"><animate attributeName="opacity" values="1;.2;1" dur="${2+i%4}s" begin="${i%3}s" repeatCount="indefinite"/></rect>`).join('')}</g>
+   <g transform="translate(200,40)"><rect width="96" height="58" rx="6" fill="#0b1020" stroke="#f2c811" stroke-width="2"/>
+     ${[0,1,2,3,4,5].map(i=>`<rect x="${10+i*13}" y="46" width="8" height="0" fill="${i%2?'#4cc9f0':'#f2c811'}"><animate attributeName="height" values="4;${10+i*5};4" dur="2s" begin="${i*.2}s" repeatCount="indefinite"/><animate attributeName="y" values="46;${36-i*5};46" dur="2s" begin="${i*.2}s" repeatCount="indefinite"/></rect>`).join('')}
+     <polyline points="8,30 25,22 42,26 60,12 86,8" fill="none" stroke="#ff7a45" stroke-width="2" stroke-dasharray="120" stroke-dashoffset="120"><animate attributeName="stroke-dashoffset" values="120;0;0" dur="3s" repeatCount="indefinite"/></polyline></g>`,
+ sql:`${twinkle(60,40,2.4)}${twinkle(260,30,3)}
+   <path d="M0,250 L70,120 L130,230 L190,90 L260,210 L320,140 L320,328 L0,328Z" fill="#3c4a6b"/>
+   <path d="M170,126 L190,90 L210,126 L198,120 L190,130 L182,120Z" fill="#fff"/><path d="M58,142 L70,120 L82,142 L72,138Z" fill="#fff"/>
+   <g font-family="Consolas,monospace" font-size="13" fill="#9fe6ff">${['SELECT','JOIN','GROUP BY','WITH cte','OVER()','SUM()'].map((t,i)=>`<text x="${20+(i*53)%260}" y="300" opacity="0">${t}<animate attributeName="y" values="300;60" dur="6s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0" dur="6s" begin="${i}s" repeatCount="indefinite"/></text>`).join('')}</g>`,
+ excel:`<circle cx="260" cy="60" r="26" fill="#ffe08a"><animate attributeName="r" values="24;28;24" dur="4s" repeatCount="indefinite"/></circle>
+   <g stroke="#ffffff40">${Array.from({length:9},(_,i)=>`<line x1="0" y1="${150+i*22}" x2="320" y2="${150+i*22}"/>`).join('')}${Array.from({length:8},(_,i)=>`<line x1="${i*45}" y1="150" x2="${i*45}" y2="328"/>`).join('')}</g>
+   <g font-family="Consolas,monospace" font-size="12" fill="#e8ffe9">${['=SUM(B2:B9)','=NPV(r,C5:G5)','=IF(gap<0,…)','=INDEX/MATCH'].map((t,i)=>`<text x="12" y="${170+i*44}" opacity="0">${t}<animate attributeName="opacity" values="0;1;1;0" dur="5s" begin="${i*1.2}s" repeatCount="indefinite"/></text>`).join('')}</g>`,
+ tableau:`<g fill="#ffffff22"><rect x="20" y="40" width="70" height="50" rx="4"/><rect x="230" y="34" width="70" height="56" rx="4"/></g>
+   <g>${[0,1,2,3,4].map(i=>`<rect x="30" y="${52+i*7}" width="0" height="4" fill="${['#4e79a7','#f28e2b','#e15759','#76b7b2','#59a14f'][i]}"><animate attributeName="width" values="0;${20+i*9};${20+i*9};0" dur="4s" begin="${i*.3}s" repeatCount="indefinite"/></rect>`).join('')}</g>
+   <circle cx="265" cy="62" r="16" fill="none" stroke="#f28e2b" stroke-width="7" stroke-dasharray="60 40" class="spin"/>
+   <path d="M0,250 h320 v78 h-320z" fill="#2a2140"/><g fill="#3b2f5c">${[20,80,140,200,260].map(x=>`<rect x="${x}" y="180" width="18" height="80"/>`).join('')}</g><path d="M0,182 L160,130 L320,182 Z" fill="#3b2f5c"/>`,
+ looker:`<g class="drift"><ellipse cx="60" cy="50" rx="34" ry="12" fill="#ffffff40"/><ellipse cx="230" cy="70" rx="40" ry="13" fill="#ffffff30"/></g>
+   ${[0,1,2,3].map(i=>`<g transform="translate(${10+i*80},200)"><rect width="66" height="70" fill="#f4ead4"/><path d="M-4,0 h74 l-6,-18 h-62z" fill="${['#4285f4','#34a853','#fbbc05','#ea4335'][i]}"/></g>`).join('')}
+   ${[0,1,2,3,4].map(i=>`<circle cx="${40+i*60}" cy="170" r="7" fill="#ffd166" stroke="#c99a2e"><animate attributeName="cy" values="190;120;190" dur="${1.6+i*.2}s" repeatCount="indefinite"/></circle>`).join('')}
+   <text x="160" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#ffd166" opacity="0">+2.5%<animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></text>`,
+ lab:`${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${30+i*36}" cy="320" r="${3+i%3*2}" fill="#9ff0c8" opacity=".6"><animate attributeName="cy" values="330;40" dur="${4+i%3}s" begin="${i*.5}s" repeatCount="indefinite"/></circle>`).join('')}
+   <g transform="translate(24,40)" fill="none" stroke="#9ff0c8" stroke-width="2"><path d="M0,60 C20,60 25,0 45,0 C65,0 70,60 90,60"/><line x1="45" y1="0" x2="45" y2="62" stroke-dasharray="3 3"/></g>
+   <text x="230" y="70" font-size="34" font-weight="900" fill="#ffffff30" font-family="Georgia,serif">p&lt;.05</text>`,
+ cloud:`<g class="drift"><ellipse cx="70" cy="70" rx="50" ry="20" fill="#ffffff70"/><ellipse cx="100" cy="58" rx="34" ry="20" fill="#ffffff80"/></g>
+   <g><ellipse cx="240" cy="44" rx="44" ry="16" fill="#ffffff60"/></g>
+   ${[0,1,2,3,4,5].map(i=>`<rect width="8" height="8" x="${30+i*50}" y="330" rx="2" fill="${['#ff7a45','#4cc9f0','#ffd166','#59a14f','#e15759','#fff'][i]}"><animate attributeName="y" values="330;40" dur="${3+i%3}s" begin="${i*.6}s" repeatCount="indefinite"/></rect>`).join('')}
+   <path d="M0,300 L80,230 L160,290 L240,220 L320,280 V328 H0Z" fill="#1d3557"/>`,
+ port:`<circle cx="60" cy="60" r="22" fill="#ffb36b"/>
+   <path d="M0,240 h320 v88 h-320z" fill="#1e5f8c"/>
+   <g fill="none" stroke="#ffffff50" stroke-width="2">${[0,1,2].map(i=>`<path d="M0,${262+i*20} q20,-8 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0"><animateTransform attributeName="transform" type="translate" values="0,0;-40,0" dur="${3+i}s" repeatCount="indefinite"/></path>`).join('')}</g>
+   <g><path d="M0,0 L80,0 L68,18 L10,18Z" fill="#d1543b"/><rect x="14" y="-16" width="16" height="16" fill="#ffd166"/><rect x="32" y="-16" width="16" height="16" fill="#59a14f"/><rect x="50" y="-16" width="16" height="16" fill="#4cc9f0"/>
+     <animateTransform attributeName="transform" type="translate" values="-90,238;330,238" dur="14s" repeatCount="indefinite"/></g>
+   <path d="M250,240 V120 H300" stroke="#ffd166" stroke-width="5" fill="none"/>`
+};
+
+/* ---------- build cards ---------- */
+const grid=document.getElementById('grid');
+grid.innerHTML=H.map(h=>`<button class="card" data-id="${h.id}" aria-label="${h.name}">
+  <span class="count">${h.missions.length} ${L.plural(h.missions.length)}</span>
+  ${scene(h)}
+  <div class="info"><div class="tool" style="color:${h.colors.accent}">${h.tool}</div><h3>${h.name}</h3><p>${h.power}</p><span class="more" style="color:${h.colors.accent}">See missions →</span></div>
+ </button>`).join('');
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*90);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+document.getElementById('list').innerHTML=H.map(h=>`<h3>${h.tool}</h3><ul>${h.missions.map(m=>`<li><b>${m.title}</b> — ${m.short||''} ${m.link?`<a href="${m.link}" target="_blank" rel="noopener">${L.open}</a>`:''}</li>`).join('')}</ul>`).join('');
+document.getElementById('toggleList').onclick=()=>{document.body.classList.toggle('listmode');document.getElementById('toggleList').textContent=document.body.classList.contains('listmode')?'🦸 '+L.heroview:'☰ '+L.simple;document.getElementById('team').scrollIntoView()};
+
+/* ---------- counters ---------- */
+document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;let i=0;const t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},60)});
+
+/* ---------- visuals in the panel ---------- */
+function bars(rows,fmt,color){return `<div class="viz bars">${rows.map(r=>`<div class="row"><span>${r[0]}</span><div><div class="bar" data-w="${r[1]/Math.max(...rows.map(x=>x[1]))*100}" style="background:${r[2]||color}"></div></div><span class="val">${fmt(r[1])}</span></div>`).join('')}</div>`}
+function kpis(list){return `<div class="kpis">${list.map(k=>`<div class="kpi"><b data-to="${k[0]}" data-dec="${k[3]||0}" data-pre="${k[2]||''}" data-suf="${k[4]||''}">0</b><span>${k[1]}</span></div>`).join('')}</div>`}
+const V={
+ sql:()=>`<div class="code" data-type>${`<span class="c">-- LTV vs CAC by acquisition cohort</span>
+<span class="k">WITH</span> cohort <span class="k">AS</span> (
+  <span class="k">SELECT</span> player_id, DATE_TRUNC('month', first_dep) m
+  <span class="k">FROM</span> players
+)
+<span class="k">SELECT</span> m, <span class="k">SUM</span>(ngr)/<span class="k">COUNT</span>(<span class="k">DISTINCT</span> player_id) ltv
+<span class="k">FROM</span> cohort <span class="k">JOIN</span> bets <span class="k">USING</span>(player_id)
+<span class="k">GROUP BY</span> m <span class="k">ORDER BY</span> m;`}</div>`,
+ excel:()=>`<div class="viz"><div class="sheet">
+   <div class="h">P&amp;L</div><div class="h">2026</div><div class="h">2027</div><div class="h">2028</div><div class="h">2029</div><div class="h">2030</div>
+   ${L.pl.map((r,j)=>`<div class="l">${r}</div>${[0,1,2,3,4].map(i=>`<div class="f" style="opacity:0;animation:rise .4s forwards;animation-delay:${(j*5+i)*.06}s">=${['C',"D","E","F","G"][i]}${j+5}${j===3?'−cash':'*(1+g)'}</div>`).join('')}`).join('')}
+   </div><div class="note">${L.excelNote}</div></div>`,
+ looker:()=>kpis([[51.0,L.lk[0],'',1,'M'],[1.3,L.lk[1],'',1,'M'],[2.5,L.lk[2],'',1,'%'],[219,L.lk[3],'',0,'k']])+bars([['Hiper Levante',260084],['Mercaval',193187],['Frescomar',164233],['SuperNorte',150281],['Lusomercado',142911],['Ahorra+',109918],['Cash Iberia',88347],['Cestafácil',68432],['Gourmet Plaza',61951],['CadenaCentro',19371]],v=>Math.round(v/1000)+'k','#4285f4'),
+ tableau:()=>`<div class="viz"><div style="font-size:12px;color:#666;margin-bottom:6px">${L.ff}</div>${L.methods.map((m,i)=>`<div class="bars"><div class="row"><span>${m}</span><div style="position:relative;height:14px"><div class="bar" data-w="${[55,48,62,40,52,45,35][i]}" style="margin-left:${[18,24,12,30,20,26,34][i]}%;background:${['#4e79a7','#4e79a7','#59a14f','#f28e2b','#e15759','#e15759','#76b7b2'][i]}"></div></div><span></span></div></div>`).join('')}</div>`,
+ lab:(m)=>m.viz==='ab'?bars([[L.gate[0],19.02,'#3776ab'],[L.gate[1],18.20,'#a5b4c8']],v=>fx(v,2)+'%')+'<div class="note">'+L.abNote+'</div>'
+   : m.viz==='mmm'?kpis([[28,L.mmm[0],'+',0,'%'],[6,L.mmm[1],'',0,'%'],[5,L.mmm[2]],[4,L.mmm[3]]])
+   : bars([[L.hr[0],41.8,'#e15759'],[L.hr[1],24.4,'#59a14f']],v=>fx(v,1)+'%')+'<div class="note">'+L.hrNote+'</div>',
+ cloud:(m)=>m.viz==='fabric'?`<img class="shot" src="${IMG.fabric1}" alt="Fabric report overview"><div style="height:8px"></div>`+kpis([[368,L.fab[0],'$',0,'k'],[20,L.fab[1]],[4,L.fab[2]],[6.8,L.fab[3],'',1,'%']])
+   : '',
+ port:()=>`<img class="shot" src="${IMG.alx}" alt="anyLogistix result">`+bars([[L.port[0],163.2,'#59a14f'],[L.port[1],288.1,'#f28e2b'],[L.port[2],888.7,'#e15759']],v=>'$'+fx(v,1)+'M')+'<div class="note">'+L.portNote+'</div>'
+};
+
+/* ---------- panel ---------- */
+const panel=document.getElementById('panel'),pin=document.getElementById('pin'),ov=document.getElementById('overlay');
+function openHero(id){
+  const h=H.find(x=>x.id===id);
+  pin.innerHTML=`<div class="ph" style="background:linear-gradient(135deg,${h.scene.sky1},${h.scene.sky2})">${heroSVG(h,96)}<div><div class="tool">${h.tool}</div><h2>${h.name}</h2><p>${h.power}</p></div><button class="close" aria-label="Close">×</button></div>
+  <div class="pbody">${h.missions.map((m,i)=>`<div class="mission" style="animation-delay:${.1+i*.12}s"><div class="tag">${m.tag}</div><h3>${m.title}</h3>
+    ${m.img?`<img class="shot" src="${IMG[m.img]}" alt="">`:''}${V[h.id]&&!m.img&&!(i>0&&h.vizOnce)?V[h.id](m):''}
+    <p>${m.desc}</p>${m.link?`<a class="go" href="${m.link}" target="_blank" rel="noopener">${m.cta||'Open ↗'}</a>`:''}</div>`).join('')}</div>`;
+  panel.classList.add('open');ov.classList.add('on');panel.scrollTop=0;
+  pin.querySelector('.close').onclick=closeP;
+  setTimeout(()=>{
+    pin.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w+'%');
+    pin.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,d=+el.dataset.dec;let t0=null;const step=ts=>{t0=t0||ts;const p=Math.min((ts-t0)/1100,1);el.textContent=el.dataset.pre+fx(to*p,d)+el.dataset.suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+    pin.querySelectorAll('[data-type]').forEach(el=>{const full=el.innerHTML;let i=0;el.innerHTML='';const tick=()=>{i+=3;let s=full.slice(0,i);const lt=s.lastIndexOf('<'),gt=s.lastIndexOf('>');if(lt>gt)s=s.slice(0,lt);el.innerHTML=s+'<span class="caret"></span>';if(i<full.length)setTimeout(tick,18)};tick()});
+  },250);
+}
+function closeP(){panel.classList.remove('open');ov.classList.remove('on')}
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openHero(c.dataset.id)});
+ov.onclick=closeP;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+</script>
 </body>
 </html>
