@@ -13,14 +13,15 @@ a{color:inherit}
 /* ---------- hero header ---------- */
 .top{position:relative;padding:20px 24px 6px;max-width:1240px;margin:0 auto}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.nav .stats{margin-left:auto}
 .logo{font-weight:800;letter-spacing:.5px;font-size:15px;color:var(--muted)}
 .logo b{color:var(--ink)}
 .langs a{color:var(--muted);text-decoration:none;margin-left:12px;font-size:14px}.langs a.on,.langs a:hover{color:var(--ink)}
-.intro{display:grid;grid-template-columns:1.6fr .8fr;gap:24px;align-items:end;margin-top:14px}
-h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-1px}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:34px;line-height:1.15;margin-top:12px!important;white-space:nowrap;margin:0;font-weight:900;letter-spacing:-1px}
 h1 .grad{background:linear-gradient(90deg,#ff7a45,#ffd166 50%,#4cc9f0);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:200% 0}}
-.slogan{font-size:clamp(15px,1.4vw,18px);color:#c9d1e6;margin:8px 0 12px;line-height:1.45;max-width:640px}
+.slogan{font-size:17px;color:#c9d1e6;margin:6px 0 12px;line-height:1.4;white-space:nowrap}
 .slogan b{color:var(--ink)}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid #ffffff30;text-decoration:none;font-weight:600;font-size:15px;background:#ffffff0d;color:var(--ink);cursor:pointer;font-family:inherit;transition:.2s}
@@ -28,9 +29,9 @@ h1 .grad{background:linear-gradient(90deg,#ff7a45,#ffd166 50%,#4cc9f0);-webkit-b
 .phones a{text-decoration:none}.phones .sep{opacity:.5;margin:0 2px}
 .btn.tg{background:#229ed9;border-color:#229ed9;color:#fff}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#1a0f08}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:var(--card);border:1px solid #ffffff12;border-radius:14px;padding:10px 14px}
-.stat b{display:block;font-size:26px;font-weight:900}
+.stats{display:flex;gap:8px}
+.stat{background:var(--card);border:1px solid #ffffff12;border-radius:12px;padding:5px 12px;display:flex;align-items:baseline;gap:6px}
+.stat b{font-size:18px;font-weight:900}.stat span{font-size:12px}
 .stat span{color:var(--muted);font-size:13px}
 .how{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:6px}
 .how .step{background:#ffffff0d;border:1px solid #ffffff14;border-radius:999px;padding:7px 13px;color:var(--ink)}
@@ -100,8 +101,9 @@ footer{color:#7c87a3;font-size:12px;text-align:center;padding:8px 16px 20px}
 .list{display:none;max-width:900px;margin:0 auto;padding:0 24px 30px}
 .list h3{margin:22px 0 6px;color:var(--gold)}.list li{margin:5px 0;color:#d6dbea}
 body.listmode .grid{display:none}body.listmode .list{display:block}
-@media (max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.intro{grid-template-columns:1fr}}
-@media (max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:22px}.kpis{grid-template-columns:repeat(2,1fr)}.bars .row{grid-template-columns:90px 1fr 60px}}
+@media (max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){h1,.slogan{white-space:normal!important;font-size:revert}h1{font-size:28px}.slogan{font-size:15px}}
+@media (max-width:560px){.nav .stats{margin-left:0;flex-wrap:wrap}.stat{padding:4px 9px}.stat b{font-size:16px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:22px}.kpis{grid-template-columns:repeat(2,1fr)}.bars .row{grid-template-columns:90px 1fr 60px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
 </head>
@@ -110,22 +112,18 @@ body.listmode .grid{display:none}body.listmode .list{display:block}
 <div class="top">
   <div class="nav">
     <div class="logo"><b>MIKE REVUNOV</b> · DATA ANALYST · SPAIN / REMOTE</div>
+    <div class="stats">      <div class="stat"><b data-count="22">0</b><span>projects</span></div>      <div class="stat"><b data-count="12">0</b><span>tools</span></div>      <div class="stat"><b data-count="8">0</b><span>industries</span></div>    </div>
     <div class="langs"><button class="btn" id="toggleList" style="padding:6px 12px;font-size:13px;margin-right:6px">☰ Simple list</button><a  href="../ua/">UA</a><a  href="../ru/">RU</a><a class="on" href="../en/">EN</a><a  href="../es/">ES</a></div>
   </div>
+  <h1 class="fit">Mike Revunov · <span class="grad">Any business question. Answered with data.</span></h1>
+  <p class="slogan fit">Sales, finance, marketing, HR or logistics — I find the numbers, build the model and hand you <b>a clear decision</b>, not a pile of charts.</p>
   <div class="intro">
     <div>
-      <h1>Mike Revunov · <span class="grad">Any business question. Answered with data.</span></h1>
-      <p class="slogan">Sales, finance, marketing, HR or logistics — I find the numbers, build the model and hand you <b>a clear decision</b>, not a pile of charts.</p>
       <div class="cta">
         <a class="btn primary" href="mailto:mishasave@gmail.com">✉ Hire me · mishasave@gmail.com</a>
         <a class="btn tg" href="https://t.me/BigMike1923" target="_blank" rel="noopener">✈ Telegram @BigMike1923</a>
         <span class="btn phones">☎ <a href="tel:+34641318071">+34 641 318 071</a><span class="sep">·</span><a href="tel:+380509810308">+38 050 98 103 08</a></span>
       </div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b data-count="22">0</b><span>projects</span></div>
-      <div class="stat"><b data-count="12">0</b><span>tools</span></div>
-      <div class="stat"><b data-count="8">0</b><span>industries</span></div>
     </div>
   </div>
 </div>
@@ -272,6 +270,9 @@ document.querySelectorAll('.card').forEach(c=>io.observe(c));
 document.getElementById('list').innerHTML=H.map(h=>`<h3>${h.tool}</h3><ul>${h.missions.map(m=>`<li><b>${m.title}</b> — ${m.short||''} ${m.link?`<a href="${m.link}" target="_blank" rel="noopener">${L.open}</a>`:''}</li>`).join('')}</ul>`).join('');
 document.getElementById('toggleList').onclick=()=>{document.body.classList.toggle('listmode');document.getElementById('toggleList').textContent=document.body.classList.contains('listmode')?'🦸 '+L.heroview:'☰ '+L.simple;document.getElementById('team').scrollIntoView()};
 
+/* ---------- fit one-line texts ---------- */
+function fit(){document.querySelectorAll('.fit').forEach(el=>{el.style.fontSize='';if(innerWidth<=900)return;let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&f>12){f-=.5;el.style.fontSize=f+'px'}})}
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 /* ---------- counters ---------- */
 document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;let i=0;const t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},60)});
 
