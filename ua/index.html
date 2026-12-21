@@ -12,11 +12,11 @@ body{margin:0;font-family:"Segoe UI",Inter,system-ui,sans-serif;background:var(-
 a{color:inherit}
 /* ---------- hero header ---------- */
 .top{position:relative;padding:20px 24px 6px;max-width:1240px;margin:0 auto}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .nav .stats{margin-left:auto}
-.logo{font-weight:800;letter-spacing:.5px;font-size:15px;color:var(--muted)}
+.logo{font-weight:800;letter-spacing:.3px;font-size:14px;white-space:nowrap;color:var(--muted)}
 .logo b{color:var(--ink)}
-.langs a{color:var(--muted);text-decoration:none;margin-left:12px;font-size:14px}.langs a.on,.langs a:hover{color:var(--ink)}
+.langs{white-space:nowrap}.langs a{color:var(--muted);text-decoration:none;margin-left:10px;font-size:14px}.langs a.on,.langs a:hover{color:var(--ink)}
 .intro{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 h1{font-size:34px;line-height:1.15;margin-top:12px!important;white-space:nowrap;margin:0;font-weight:900;letter-spacing:-1px}
 h1 .grad{background:linear-gradient(90deg,#ff7a45,#ffd166 50%,#4cc9f0);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
@@ -30,7 +30,7 @@ h1 .grad{background:linear-gradient(90deg,#ff7a45,#ffd166 50%,#4cc9f0);-webkit-b
 .btn.tg{background:#229ed9;border-color:#229ed9;color:#fff}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#1a0f08}
 .stats{display:flex;gap:8px}
-.stat{background:var(--card);border:1px solid #ffffff12;border-radius:12px;padding:5px 12px;display:flex;align-items:baseline;gap:6px}
+.stat{background:var(--card);border:1px solid #ffffff12;border-radius:12px;padding:4px 10px;white-space:nowrap;display:flex;align-items:baseline;gap:6px}
 .stat b{font-size:18px;font-weight:900}.stat span{font-size:12px}
 .stat span{color:var(--muted);font-size:13px}
 .how{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:6px}
@@ -101,6 +101,7 @@ footer{color:#7c87a3;font-size:12px;text-align:center;padding:8px 16px 20px}
 .list{display:none;max-width:900px;margin:0 auto;padding:0 24px 30px}
 .list h3{margin:22px 0 6px;color:var(--gold)}.list li{margin:5px 0;color:#d6dbea}
 body.listmode .grid{display:none}body.listmode .list{display:block}
+@media (max-width:1230px){.logo .loc{display:none}}
 @media (max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){h1,.slogan{white-space:normal!important;font-size:revert}h1{font-size:28px}.slogan{font-size:15px}}
 @media (max-width:560px){.nav .stats{margin-left:0;flex-wrap:wrap}.stat{padding:4px 9px}.stat b{font-size:16px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:22px}.kpis{grid-template-columns:repeat(2,1fr)}.bars .row{grid-template-columns:90px 1fr 60px}}
@@ -111,7 +112,7 @@ body.listmode .grid{display:none}body.listmode .list{display:block}
 <div class="bgstars"></div>
 <div class="top">
   <div class="nav">
-    <div class="logo"><b>МИХАЙЛО РЕВУНОВ</b> · АНАЛІТИК ДАНИХ · ІСПАНІЯ / ВІДДАЛЕНО</div>
+    <div class="logo"><b>МИХАЙЛО РЕВУНОВ</b> · АНАЛІТИК ДАНИХ<span class="loc"> · ІСПАНІЯ / ВІДДАЛЕНО</span></div>
     <div class="stats">      <div class="stat"><b data-count="22">0</b><span>проєктів</span></div>      <div class="stat"><b data-count="12">0</b><span>інструментів</span></div>      <div class="stat"><b data-count="8">0</b><span>галузей</span></div>    </div>
     <div class="langs"><button class="btn" id="toggleList" style="padding:6px 12px;font-size:13px;margin-right:6px">☰ Простий список</button><a class="on" href="../ua/">UA</a><a  href="../ru/">RU</a><a  href="../en/">EN</a><a  href="../es/">ES</a></div>
   </div>
